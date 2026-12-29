@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 4 (Mục 4.4): Hợp tác Trực tuyến Dự án Nhóm | Digital Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">HD</span>
+        <span class="brand-text">
+          <span class="brand-name">Nguyễn Huy Dũng</span>
+          <span class="brand-sub">Digital Portfolio • MSSV: 25063069</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Giới thiệu</a>
+        <a href="projects.html" class="active">Dự án (6 Bài)</a>
+        <a href="reflection.html">Tổng kết</a>
+        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Tải bản PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 4</span></div>
+      <h1>Bài 4 — Sử dụng Công cụ Hợp tác Trực tuyến cho Dự án Nhóm</h1>
+      <p><strong>Bài tập 3 của mục 4.4 (Chương 4: Giao tiếp và hợp tác trong môi trường số)</strong> — Xây dựng không gian quản trị dự án nhóm 4 thành viên trên Notion Kanban kết hợp Google Workspace, ma trận phân công RACI và tính năng tự động hóa nhắc hạn.</p>
+      <div class="banner-meta">
+        <span class="bmeta-pill">Notion Kanban 4 cột</span>
+        <span class="bmeta-pill">Ma trận RACI</span>
+        <span class="bmeta-pill">Google Docs Suggesting Mode</span>
+        <span class="bmeta-pill">Automation nhắc hạn 48h</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-wrap">
+    <div class="container article-grid">
+      <aside class="toc-box" aria-label="Mục lục bài viết">
+        <div class="toc-title">Nội dung Bài 4</div>
+        <ul class="toc-list">
+          <li><a href="#boi-canh">1. Mục tiêu &amp; Bối cảnh dự án nhóm</a></li>
+          <li><a href="#he-sinh-thai">2. Hệ sinh thái công cụ hợp tác</a></li>
+          <li><a href="#minh-chung">3. Ảnh chụp giao diện bảng dự án</a></li>
+          <li><a href="#raci-auto">4. Ma trận RACI &amp; Tính năng nâng cao</a></li>
+          <li><a href="#toi-uu">5. Phân tích tối ưu hóa quy trình nhóm</a></li>
+        </ul>
+        <hr class="toc-divider">
+        <div class="toc-title">Chuyển nhanh bài</div>
+        <ul class="toc-list">
+          <li><a href="bai-1.html">○ Bài 1: Quản lý tệp</a></li>
+          <li><a href="bai-2.html">○ Bài 2: Tìm kiếm học thuật</a></li>
+          <li><a href="bai-3.html">○ Bài 3: Prompt Engineering</a></li>
+          <li><a href="bai-4.html" style="color:#1D4ED8;font-weight:800;">● Bài 4: Hợp tác trực tuyến</a></li>
+          <li><a href="bai-5.html">○ Bài 5: Sáng tạo với AI</a></li>
+          <li><a href="bai-6.html">○ Bài 6: AI có trách nhiệm</a></li>
+        </ul>
+      </aside>
+
+      <article class="article-body">
+        <section id="boi-canh" class="content-block">
+          <h2 class="serif">1. Mục tiêu và bối cảnh thực tế của dự án nhóm</h2>
+          <p>Làm việc nhóm ở bậc đại học thường vấp phải ba "điểm nghẽn" kinh điển: <em>(1)</em> phân công miệng qua nhóm chat nên không rõ ai chịu trách nhiệm cuối cùng; <em>(2)</em> gửi hàng chục bản file Word rời rạc gây xung đột phiên bản vào đêm trước hạn nộp; và <em>(3)</em> mất kiểm soát tiến độ do không có cơ chế cảnh báo sớm.</p>
+          <p>Để giải quyết triệt để các hạn chế đó, trong dự án tiểu luận 4 tuần của <strong>Nhóm 04</strong> (4 thành viên, do mình đảm nhận vai trò Nhóm trưởng) về đề tài <strong>"Pháp luật về Hợp đồng điện tử và Chữ ký số tại Việt Nam"</strong>, nhóm đã chuẩn hóa toàn bộ quy trình cộng tác trên không gian làm việc trực tuyến thống nhất.</p>
+        </section>
+
+        <section id="he-sinh-thai" class="content-block">
+          <h2 class="serif">2. Kiến trúc hệ sinh thái công cụ hợp tác trực tuyến</h2>
+          <p>Thay vì chỉ dùng một ứng dụng nhắn tin đơn lẻ, nhóm thiết kế bộ 3 công cụ liên thông nhau theo đúng thế mạnh của từng nền tảng:</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Công cụ</th>
+                  <th>Vai trò trong dự án</th>
+                  <th>Tính năng nâng cao đã khai thác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Notion Workspace</strong></td>
+                  <td>Trung tâm quản trị dự án (Single Source of Truth)</td>
+                  <td>Bảng <strong>Kanban 4 trạng thái</strong>, chế độ xem <strong>Gantt Timeline</strong>, công thức tự tính <code>% Tiến độ</code>, liên kết cơ sở dữ liệu (Relation/Rollup) và <strong>3 quy tắc Automation</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Docs &amp; Drive</strong></td>
+                  <td>Đồng soạn thảo tiểu luận &amp; kho lưu trữ luật/án lệ</td>
+                  <td>Chế độ <strong>Suggesting Mode</strong> để phản biện chéo không phá vỡ văn bản gốc, <strong>Version History</strong> theo mốc thời gian, gắn thẻ <code>@member</code> giao việc ngay trong bình luận.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Meet / Zalo</strong></td>
+                  <td>Họp đồng bộ ngắn (Daily/Weekly Sync) &amp; trao đổi khẩn</td>
+                  <td>Họp ngắn 15 phút mỗi tối Thứ 5 theo biên bản mẫu lưu thẳng trên Notion, mọi quyết định chốt lại đều cập nhật lên thẻ nhiệm vụ.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="minh-chung" class="content-block">
+          <h2 class="serif">3. Ảnh chụp minh chứng giao diện bảng quản lý dự án nhóm</h2>
+          <figure class="evidence-figure">
+            <img src="assets/images/bai4-kanban.png" alt="Giao diện bảng quản lý dự án nhóm Notion Kanban, thanh tiến độ và ma trận RACI">
+            <figcaption class="evidence-caption">
+              <span><strong>Hình 4.1:</strong> Minh chứng không gian làm việc trực tuyến của Nhóm 04: Bảng Kanban 4 cột, thanh tiến độ tổng 78%, phân công thẻ nhiệm vụ, ma trận RACI và quy tắc Automation.</span>
+              <span class="zoom-hint">🔍 Bấm ảnh để phóng to</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="raci-auto" class="content-block">
+          <h2 class="serif">4. Ma trận phân công RACI và tích hợp tính năng nâng cao</h2>
+          <p>Để tránh tình trạng "cha chung không ai khóc", mọi hạng mục công việc (WBS) đều được gắn nhãn rõ theo mô hình <strong>RACI</strong>: <strong>R</strong> (Responsible – Người trực tiếp thực hiện), <strong>A</strong> (Accountable – Người chịu trách nhiệm phê duyệt cuối), <strong>C</strong> (Consulted – Người tham vấn/phản biện), <strong>I</strong> (Informed – Người được cập nhật thông tin).</p>
+
+          <h3>3 quy tắc tự động hóa (Automation) &amp; quản trị chất lượng đã thiết lập</h3>
+          <ul>
+            <li><strong>Quy tắc 1 — Cảnh báo hạn sớm 48 giờ (Auto-Reminder):</strong> Tự động gửi thông báo nhắc tới người giữ vai trò <code>R</code> và Nhóm trưởng <code>A</code> khi thẻ nhiệm vụ còn cách deadline 2 ngày mà vẫn ở trạng thái <em>Đang thực hiện</em>.</li>
+            <li><strong>Quy tắc 2 — Cổng kiểm duyệt chất lượng (Definition of Done):</strong> Không thành viên nào được kéo thẻ thẳng từ <em>Đang thực hiện</em> sang <em>Hoàn thành</em>; thẻ bắt buộc đi qua cột <strong>Phản biện chéo (Peer Review)</strong> để ít nhất một thành viên khác rà soát nội dung pháp lý và trích dẫn APA 7 bằng <em>Google Docs Suggesting Mode</em>.</li>
+            <li><strong>Quy tắc 3 — Chuẩn hóa đồng bộ tệp từ Bài 1:</strong> Toàn bộ tệp đính kèm trên Google Drive dùng chung (<code>03_DuAn_Nhom/2026_Nhom04_HopDongDienTu</code>) đều tuân thủ định dạng <code>YYYYMMDD_NHOM04_...</code> giúp đối chiếu tức thì với thẻ công việc trên Notion.</li>
+          </ul>
+        </section>
+
+        <section id="toi-uu" class="content-block">
+          <h2 class="serif">5. Phân tích chi tiết cách tối ưu hóa quy trình làm việc nhóm</h2>
+          <p>Việc triển khai mô hình hợp tác trực tuyến có kỷ luật mang lại 4 cải thiện đo lường được trong thực tế:</p>
+          <ol>
+            <li><strong>Chuyển dịch từ giao tiếp đồng bộ sang bất đồng bộ (Async-First):</strong> Nhờ mọi yêu cầu, checklist và tài liệu tham khảo nằm ngay trong từng thẻ Kanban, 4 thành viên có lịch học lệch nhau vẫn chủ động làm việc vào khung giờ phù hợp mà không phải họp kéo dài hàng tiếng đồng hồ.</li>
+            <li><strong>Minh bạch hóa mức độ đóng góp cá nhân:</strong> Lịch sử chỉnh sửa (Version History) trên Google Docs kết hợp nhật ký hoàn thành thẻ trên Notion là căn cứ khách quan nhất để chấm điểm đóng góp thành viên cuối kỳ, loại bỏ hiện tượng ỷ lại (<em>free-rider</em>).</li>
+            <li><strong>Phát hiện sớm nút thắt cổ chai (Bottleneck):</strong> Khi quan sát cột <em>Phản biện chéo</em> có 2 thẻ lớn dồn lại gần cuối tuần, Nhóm trưởng kịp thời điều phối lại nguồn lực thay vì đợi đến sát ngày nộp bài mới phát hiện chậm tiến độ.</li>
+            <li><strong>Chuẩn hóa chất lượng học thuật đồng đều:</strong> Nhờ quy trình Peer Review bắt buộc trước khi đóng thẻ, văn phong giữa 3 chương do các thành viên khác nhau viết được thống nhất mượt mà, không còn tình trạng ghép cơ học các đoạn rời rạc.</li>
+          </ol>
+
+          <div class="callout green">
+            <strong>Hiệu quả thực tiễn:</strong> Nhóm hoàn thành bản thảo tiểu luận sớm hơn hạn nộp 3 ngày, giảm hơn 60% thời gian họp trực tuyến thừa và không phát sinh bất kỳ lỗi mất dữ liệu hay trùng lặp phiên bản nào.
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Điều hướng giữa các bài">
+          <a class="pager-card" href="bai-3.html">
+            <div class="pager-dir">← Bài trước</div>
+            <div class="pager-title">Bài 3: Viết Prompt Hiệu quả (IRAC)</div>
+          </a>
+          <a class="pager-card next" href="bai-5.html">
+            <div class="pager-dir">Bài tiếp theo →</div>
+            <div class="pager-title">Bài 5: Sáng tạo Nội dung Số với AI</div>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Digital Portfolio — Nguyễn Huy Dũng (MSSV: 25063069)</div>
+        <div>K70 Luật Kinh doanh • Trường Đại học Luật, ĐHQGHN</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Giới thiệu</a>
+        <a href="projects.html">Dự án (6 Bài)</a>
+        <a href="reflection.html">Tổng kết</a>
+        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

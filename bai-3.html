@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 3 (Mục 3.4): Viết Prompt Hiệu quả | Digital Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">HD</span>
+        <span class="brand-text">
+          <span class="brand-name">Nguyễn Huy Dũng</span>
+          <span class="brand-sub">Digital Portfolio • MSSV: 25063069</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Giới thiệu</a>
+        <a href="projects.html" class="active">Dự án (6 Bài)</a>
+        <a href="reflection.html">Tổng kết</a>
+        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Tải bản PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 3</span></div>
+      <h1>Bài 3 — Viết Prompt Hiệu quả cho Tác vụ Học tập</h1>
+      <p><strong>Bài tập 2 của mục 3.4 (Chương 3: Tổng quan về Trí tuệ nhân tạo)</strong> — Thực nghiệm áp dụng kỹ thuật Prompt Engineering (R-C-T-F-C + Chain-of-Thought + Ràng buộc chống ảo giác) cho bài tập phân tích tình huống pháp lý và lý giải cơ chế hoạt động của mô hình ngôn ngữ lớn (LLM).</p>
+      <div class="banner-meta">
+        <span class="bmeta-pill">Khung R-C-T-F-C</span>
+        <span class="bmeta-pill">Chain-of-Thought</span>
+        <span class="bmeta-pill">Phân tích cơ chế LLM</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-wrap">
+    <div class="container article-grid">
+      <aside class="toc-box" aria-label="Mục lục bài viết">
+        <div class="toc-title">Nội dung Bài 3</div>
+        <ul class="toc-list">
+          <li><a href="#muc-tieu">1. Mục tiêu &amp; Tác vụ học tập</a></li>
+          <li><a href="#so-sanh-prompt">2. Prompt ban đầu vs Prompt cải tiến</a></li>
+          <li><a href="#minh-chung">3. Ảnh chụp đối chiếu trực quan</a></li>
+          <li><a href="#bang-so-sanh">4. Bảng so sánh kết quả đầu ra</a></li>
+          <li><a href="#co-che-ai">5. Phân tích sâu cơ chế LLM</a></li>
+        </ul>
+        <hr class="toc-divider">
+        <div class="toc-title">Chuyển nhanh bài</div>
+        <ul class="toc-list">
+          <li><a href="bai-1.html">○ Bài 1: Quản lý tệp</a></li>
+          <li><a href="bai-2.html">○ Bài 2: Tìm kiếm học thuật</a></li>
+          <li><a href="bai-3.html" style="color:#1D4ED8;font-weight:800;">● Bài 3: Prompt Engineering</a></li>
+          <li><a href="bai-4.html">○ Bài 4: Hợp tác trực tuyến</a></li>
+          <li><a href="bai-5.html">○ Bài 5: Sáng tạo với AI</a></li>
+          <li><a href="bai-6.html">○ Bài 6: AI có trách nhiệm</a></li>
+        </ul>
+      </aside>
+
+      <article class="article-body">
+        <section id="muc-tieu" class="content-block">
+          <h2 class="serif">1. Mục tiêu và bối cảnh tác vụ học tập</h2>
+          <p>Một sai lầm phổ biến của sinh viên khi sử dụng AI (ChatGPT, Gemini, Claude) là đặt câu hỏi quá ngắn gọn, thiếu ngữ cảnh pháp lý, dẫn đến câu trả lời chung chung, lẫn lộn giữa hệ thống pháp luật các quốc gia hoặc nghiêm trọng hơn là <strong>"ảo giác điều luật" (Legal Hallucination)</strong> — AI tự bịa ra số điều luật không tồn tại.</p>
+          <p>Trong bài thực nghiệm này, mình chọn một tác vụ ôn thi kinh điển của sinh viên Luật Kinh doanh: <strong>phân tích tình huống tranh chấp hợp đồng mua bán hàng hóa liên quan đến mức trần phạt vi phạm và quyền yêu cầu bồi thường thiệt hại đồng thời theo phương pháp IRAC</strong> (<em>Issue – Rule – Application – Conclusion</em>).</p>
+        </section>
+
+        <section id="so-sanh-prompt" class="content-block">
+          <h2 class="serif">2. So sánh Prompt ban đầu và Prompt cải tiến</h2>
+
+          <h3>Phiên bản 1 — Prompt sơ khai (Zero-shot mơ hồ)</h3>
+          <div class="code-box">
+            <button class="copy-btn" type="button">Sao chép Prompt v1</button>
+            <pre>Giải thích cho tôi về phạt vi phạm và bồi thường thiệt hại trong hợp đồng thương mại.</pre>
+          </div>
+          <p><strong>Hạn chế nhận diện được:</strong> Câu lệnh thiếu đối tượng áp dụng (luật quốc gia nào?), thiếu tình huống dữ kiện cụ thể, không xác định cấu trúc đầu ra và không đặt rào chắn chống suy đoán điều luật. Kết quả AI trả về chỉ dừng ở định nghĩa giáo khoa ngắn ngủi, bỏ sót sự khác biệt cốt lõi giữa Luật Thương mại 2005 và Bộ luật Dân sự 2015.</p>
+
+          <h3>Phiên bản 2 — Prompt cải tiến (Kỹ thuật R-C-T-F-C + Chain-of-Thought)</h3>
+          <div class="code-box">
+            <button class="copy-btn" type="button">Sao chép Prompt v2</button>
+            <pre>[Role — Vai trò]: Đóng vai giảng viên Luật Kinh doanh tại Việt Nam hướng dẫn sinh viên năm nhất ôn thi.
+
+[Context — Bối cảnh]: Phân tích tình huống giả định: Công ty A ký hợp đồng mua bán hàng hóa với Công ty B, giao hàng chậm 20 ngày. Hợp đồng có điều khoản phạt vi phạm 10% giá trị phần nghĩa vụ bị vi phạm nhưng không có thỏa thuận về bồi thường thiệt hại. Thực tế, Công ty B chứng minh được thiệt hại trực tiếp là 150 triệu đồng.
+
+[Task — Nhiệm vụ]: Suy luận từng bước (Chain-of-Thought) để giải quyết tình huống theo mô hình IRAC (Issue – Rule – Application – Conclusion), đồng thời so sánh sự khác biệt giữa Luật Thương mại 2005 và Bộ luật Dân sự 2015 về hai chế tài này.
+
+[Format — Định dạng]:
+1. Trình bày rõ 4 phần I – R – A – C.
+2. Kèm 1 bảng so sánh gồm 3 tiêu chí: Mức trần phạt vi phạm, Điều kiện áp dụng đồng thời, và Nghĩa vụ chứng minh thiệt hại.
+
+[Constraints — Ràng buộc chống ảo giác]:
+- Chỉ dẫn chiếu các điều luật chắc chắn thuộc Luật Thương mại 2005 (Điều 300, 301, 302, 303, 307) và Bộ luật Dân sự 2015 (Điều 418).
+- Nếu có chi tiết nào chưa chắc chắn về văn bản hướng dẫn hoặc án lệ, tuyệt đối KHÔNG tự suy đoán mà phải ghi rõ "[Cần tự tra cứu văn bản gốc]".</pre>
+          </div>
+        </section>
+
+        <section id="minh-chung" class="content-block">
+          <h2 class="serif">3. Ảnh chụp đối chiếu trực quan Prompt &amp; Đầu ra AI</h2>
+          <figure class="evidence-figure">
+            <img src="assets/images/bai3-prompt.png" alt="So sánh trực quan Prompt v1 sơ khai và Prompt v2 R-C-T-F-C kèm kết quả đầu ra AI">
+            <figcaption class="evidence-caption">
+              <span><strong>Hình 3.1:</strong> Đối chiếu trực diện câu lệnh, cấu trúc 5 thành phần R-C-T-F-C và chất lượng đầu ra AI giữa Phiên bản 1 và Phiên bản 2.</span>
+              <span class="zoom-hint">🔍 Bấm ảnh để phóng to</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="bang-so-sanh" class="content-block">
+          <h2 class="serif">4. Bảng so sánh chi tiết kết quả đầu ra giữa hai phiên bản</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tiêu chí đánh giá</th>
+                  <th>Đầu ra từ Prompt v1 (Sơ khai)</th>
+                  <th>Đầu ra từ Prompt v2 (R-C-T-F-C + CoT)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Độ chính xác pháp lý</strong></td>
+                  <td>Chỉ nêu khái quát "mức phạt có thể lên tới 8%", không phân biệt luật chung (BLDS 2015) và luật chuyên ngành (LTM 2005).</td>
+                  <td>Xác định chính xác trần 8% theo Điều 301 LTM 2005 (phần vượt 2% vô hiệu), tách bạch với Điều 418 BLDS 2015 không giới hạn trần.</td>
+                </tr>
+                <tr>
+                  <td><strong>Lập luận ứng dụng</strong></td>
+                  <td>Lý thuyết suông, không giải quyết được vấn đề áp dụng đồng thời hai chế tài.</td>
+                  <td>Vận dụng Điều 307(2) &amp; Điều 303 LTM 2005 kết luận Công ty B vẫn được đòi bồi thường 150 triệu nếu chứng minh đủ 3 căn cứ phát sinh trách nhiệm.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cấu trúc học thuật</strong></td>
+                  <td>Đoạn văn liền khối, khó hệ thống hóa để ôn thi.</td>
+                  <td>Chuẩn mô hình IRAC 4 bước kèm bảng đối chiếu trực quan, đọc hiểu ngay trong 1 phút.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kiểm soát ảo giác</strong></td>
+                  <td>Rủi ro cao do AI tự do mở rộng thông tin không có rào chắn.</td>
+                  <td>Gần như bằng 0 nhờ ràng buộc danh mục điều luật gốc và cơ chế đánh dấu <code>[Cần tự tra cứu văn bản gốc]</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="co-che-ai" class="content-block">
+          <h2 class="serif">5. Phân tích sâu về cơ chế hoạt động của AI (LLM) giải thích sự khác biệt</h2>
+          <p>Tại sao chỉ thay đổi cách viết câu lệnh trên cùng một mô hình AI lại tạo ra khoảng cách chất lượng từ 4.5/10 lên 9.5/10? Điều này bắt nguồn trực tiếp từ bản chất kiến trúc <strong>Transformer</strong> của các Mô hình Ngôn ngữ Lớn (LLM):</p>
+          <ol>
+            <li><strong>Cơ chế Dự đoán Token theo Xác suất có Điều kiện (Conditional Next-Token Prediction):</strong> LLM không "hiểu" luật như con người mà tính toán xác suất xuất hiện của từ (token) tiếp theo dựa trên toàn bộ ngữ cảnh đầu vào. Với Prompt v1 ngắn ngủi, phân phối xác suất bị trải rộng trên toàn bộ dữ liệu đa quốc gia (luật Mỹ, luật chung, văn phong phổ thông) nên câu trả lời rơi vào mức "trung bình an toàn". Ngược lại, phần <code>[Role]</code> và <code>[Context]</code> ở Prompt v2 thu hẹp mạnh không gian xác suất về đúng miền tri thức <em>pháp luật thương mại Việt Nam</em>.</li>
+            <li><strong>Cơ chế Tự chú ý (Self-Attention):</strong> Khi ta yêu cầu định dạng <code>IRAC</code> và liệt kê sẵn các mốc điều luật neo (<em>Grounding Anchors</em>), các trọng số chú ý (attention weights) của mô hình được phân bổ có mục tiêu vào mối quan hệ giữa dữ kiện tình huống (chậm 20 ngày, phạt 10%, thiệt hại 150 triệu) với từng điều khoản luật tương ứng, tránh bỏ sót dữ kiện.</li>
+            <li><strong>Tác dụng của Suy luận theo Chuỗi (Chain-of-Thought):</strong> Yêu cầu AI đi lần lượt qua <em>Issue → Rule → Application → Conclusion</em> buộc mô hình sinh ra các bước lập luận trung gian trong cửa sổ ngữ cảnh (Context Window). Các bước trung gian này trở thành đầu vào cho bước kết luận cuối cùng, giúp giảm mạnh lỗi nhảy cóc logic thường gặp ở Prompt trả lời ngay lập tức.</li>
+            <li><strong>Cơ chế "Lối thoát an toàn" giảm Hallucination:</strong> Trong huấn luyện RLHF, LLM có xu hướng cố gắng làm hài lòng người dùng bằng cách luôn đưa ra câu trả lời tự tin kể cả khi không chắc chắn. Việc cho phép mô hình sử dụng thẻ <code>[Cần tự tra cứu văn bản gốc]</code> thay đổi hàm ưu tiên ngôn ngữ, giúp mô hình trung thực thừa nhận giới hạn thay vì bịa đặt số hiệu nghị định hay bản án.</li>
+          </ol>
+
+          <div class="callout gold">
+            <strong>Bài học rút ra:</strong> Prompt Engineering không phải là "mẹo nói chuyện với máy", mà là <strong>kỹ năng diễn đạt tư duy có cấu trúc</strong>. Muốn AI lập luận chặt chẽ như một chuyên gia pháp lý, chính người viết Prompt phải nắm rõ khung phương pháp luận (IRAC) và giới hạn kiểm chứng của ngành học.
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Điều hướng giữa các bài">
+          <a class="pager-card" href="bai-2.html">
+            <div class="pager-dir">← Bài trước</div>
+            <div class="pager-title">Bài 2: Tìm kiếm &amp; Đánh giá Thông tin</div>
+          </a>
+          <a class="pager-card next" href="bai-4.html">
+            <div class="pager-dir">Bài tiếp theo →</div>
+            <div class="pager-title">Bài 4: Hợp tác Trực tuyến Dự án Nhóm</div>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Digital Portfolio — Nguyễn Huy Dũng (MSSV: 25063069)</div>
+        <div>K70 Luật Kinh doanh • Trường Đại học Luật, ĐHQGHN</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Giới thiệu</a>
+        <a href="projects.html">Dự án (6 Bài)</a>
+        <a href="reflection.html">Tổng kết</a>
+        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

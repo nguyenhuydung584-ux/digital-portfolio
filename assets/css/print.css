@@ -1,0 +1,205 @@
+/* A4 Print Stylesheet for Portfolio_NguyenHuyDung_25063069.pdf */
+@page {
+  size: A4;
+  margin: 12mm 13mm 13mm 13mm;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: #1E293B;
+  font-size: 9.6pt;
+  line-height: 1.46;
+  background: #FFFFFF;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, h4 { color: #0F172A; margin-top: 0; page-break-after: avoid; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; }
+ul, ol { margin: 0 0 7pt; padding-left: 15pt; }
+li { margin-bottom: 3pt; }
+code {
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 9pt;
+  background: #F1F5F9;
+  padding: 1pt 4pt;
+  border-radius: 3pt;
+  color: #0F172A;
+}
+
+/* Cover Page */
+.cover {
+  min-height: 266mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2pt solid #0F172A;
+  border-radius: 10pt;
+  padding: 18mm 15mm;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 35%, #FFFFFF 100%);
+  page-break-after: always;
+  break-after: page;
+}
+.cover-top { text-align: center; }
+.uni { font-size: 11pt; font-weight: 800; letter-spacing: 0.04em; color: #0F172A; text-transform: uppercase; }
+.faculty { font-size: 10pt; font-weight: 700; color: #1D4ED8; margin-top: 3pt; text-transform: uppercase; }
+.divider-gold { width: 64mm; height: 2.5pt; background: #D97706; margin: 12pt auto; border-radius: 2pt; }
+
+.cover-mid { text-align: center; margin: 14mm 0; }
+.cover-badge {
+  display: inline-block;
+  background: #0F172A;
+  color: #FBBF24;
+  padding: 5pt 14pt;
+  border-radius: 999pt;
+  font-size: 9.5pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12pt;
+}
+.cover-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24pt;
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1.25;
+  margin-bottom: 8pt;
+}
+.cover-sub {
+  font-size: 12pt;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 18pt;
+}
+.cover-avatar {
+  width: 34mm;
+  height: 34mm;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2.5pt solid #1D4ED8;
+  margin: 0 auto 14pt;
+  display: block;
+}
+
+.info-box {
+  background: #F8FAFC;
+  border: 1pt solid #CBD5E1;
+  border-left: 4pt solid #1D4ED8;
+  border-radius: 8pt;
+  padding: 12pt 16pt;
+  text-align: left;
+  margin: 0 auto;
+  max-width: 145mm;
+}
+.info-row { display: flex; justify-content: space-between; padding: 4pt 0; border-bottom: 0.5pt solid #E2E8F0; font-size: 10pt; }
+.info-row:last-child { border-bottom: none; }
+.info-row span { color: #475569; }
+.info-row strong { color: #0F172A; text-align: right; }
+
+.cover-foot { text-align: center; font-size: 9.5pt; color: #475569; }
+.url-pill {
+  display: inline-block;
+  background: #EFF6FF;
+  border: 1pt solid #BFDBFE;
+  color: #1D4ED8;
+  padding: 5pt 12pt;
+  border-radius: 6pt;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 9pt;
+  font-weight: 700;
+  margin-bottom: 8pt;
+}
+
+/* Chapters */
+.chapter {
+  page-break-before: always;
+  break-before: page;
+}
+.ch-header {
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 9pt 12pt;
+  border-radius: 8pt;
+  margin-bottom: 9pt;
+  border-left: 5pt solid #FBBF24;
+}
+.ch-kicker { font-size: 8pt; font-weight: 800; color: #FBBF24; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2pt; }
+.ch-title { font-family: Georgia, serif; font-size: 13.5pt; font-weight: 900; color: #FFFFFF; margin: 0; }
+
+h3.sec-t {
+  font-size: 10.6pt;
+  color: #1D4ED8;
+  border-bottom: 1pt solid #E2E8F0;
+  padding-bottom: 2.5pt;
+  margin: 9pt 0 5pt;
+}
+
+.fig-box {
+  margin: 7pt 0 9pt;
+  border: 0.8pt solid #CBD5E1;
+  border-radius: 7pt;
+  overflow: hidden;
+  background: #0F172A;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.fig-box img { max-height: 92mm; width: auto; max-width: 100%; margin: 0 auto; display: block; }
+.fig-cap {
+  background: #F8FAFC;
+  padding: 5pt 9pt;
+  font-size: 8.3pt;
+  color: #475569;
+  border-top: 0.6pt solid #E2E8F0;
+  font-style: italic;
+}
+
+table.ptable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  margin: 6pt 0 9pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.ptable th { background: #0F172A; color: #FFFFFF; padding: 5pt 6pt; text-align: left; font-weight: 700; }
+.ptable td { padding: 4.5pt 6pt; border: 0.6pt solid #CBD5E1; vertical-align: top; }
+.ptable tr:nth-child(even) td { background: #F8FAFC; }
+
+.note {
+  background: #EFF6FF;
+  border-left: 3.5pt solid #1D4ED8;
+  padding: 8pt 11pt;
+  border-radius: 5pt;
+  margin: 8pt 0 10pt;
+  font-size: 9.8pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.note.gold { background: #FFFBEB; border-left-color: #D97706; }
+
+.code-print {
+  background: #F8FAFC;
+  border: 0.8pt solid #CBD5E1;
+  border-radius: 6pt;
+  padding: 8pt 10pt;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  margin: 6pt 0 10pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.toc-table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 8pt; }
+.toc-table td { padding: 7pt 6pt; border-bottom: 0.6pt dashed #CBD5E1; }
+.toc-table td:last-child { text-align: right; font-weight: 700; color: #1D4ED8; }
+
+.grid-print { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 8pt 0; page-break-inside: avoid; break-inside: avoid; }
+.card-print { border: 0.8pt solid #CBD5E1; border-radius: 7pt; padding: 9pt 11pt; background: #F8FAFC; }
+.card-print h4 { font-size: 10pt; margin-bottom: 4pt; color: #0F172A; }
+.card-print p { font-size: 9.2pt; margin: 0; text-align: left; color: #475569; }

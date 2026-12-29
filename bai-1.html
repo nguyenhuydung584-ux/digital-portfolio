@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 1 (Mục 1.4): Quản lý Tệp tin &amp; Thư mục | Digital Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">HD</span>
+        <span class="brand-text">
+          <span class="brand-name">Nguyễn Huy Dũng</span>
+          <span class="brand-sub">Digital Portfolio • MSSV: 25063069</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Giới thiệu</a>
+        <a href="projects.html" class="active">Dự án (6 Bài)</a>
+        <a href="reflection.html">Tổng kết</a>
+        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Tải bản PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 1</span></div>
+      <h1>Bài 1 — Quản lý Tệp tin và Cấu trúc Thư mục Tối ưu</h1>
+      <p><strong>Bài tập 1 của mục 1.4 (Chương 1: Máy tính và các thiết bị ngoại vi)</strong> — Thiết kế hệ thống tổ chức dữ liệu học tập cá nhân theo phương pháp PARA kết hợp học kỳ đại học và quy chuẩn đặt tên tệp chống ghi đè.</p>
+      <div class="banner-meta">
+        <span class="bmeta-pill">Phương pháp PARA</span>
+        <span class="bmeta-pill">Chuẩn đặt tên ISO 8601</span>
+        <span class="bmeta-pill">Chiến lược sao lưu 3-2-1</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="article-wrap">
+    <div class="container article-grid">
+      <aside class="toc-box" aria-label="Mục lục bài viết">
+        <div class="toc-title">Nội dung Bài 1</div>
+        <ul class="toc-list">
+          <li><a href="#muc-tieu">1. Mục tiêu bài tập</a></li>
+          <li><a href="#cau-truc">2. Cấu trúc thư mục PARA + K70</a></li>
+          <li><a href="#quy-tac">3. Quy tắc đặt tên tệp khoa học</a></li>
+          <li><a href="#minh-chung">4. Ảnh chụp minh chứng thực tế</a></li>
+          <li><a href="#phan-tich">5. Phân tích tổ chức dữ liệu &amp; 3-2-1</a></li>
+        </ul>
+        <hr class="toc-divider">
+        <div class="toc-title">Chuyển nhanh bài</div>
+        <ul class="toc-list">
+          <li><a href="bai-1.html" style="color:#1D4ED8;font-weight:800;">● Bài 1: Quản lý tệp</a></li>
+          <li><a href="bai-2.html">○ Bài 2: Tìm kiếm học thuật</a></li>
+          <li><a href="bai-3.html">○ Bài 3: Prompt Engineering</a></li>
+          <li><a href="bai-4.html">○ Bài 4: Hợp tác trực tuyến</a></li>
+          <li><a href="bai-5.html">○ Bài 5: Sáng tạo với AI</a></li>
+          <li><a href="bai-6.html">○ Bài 6: AI có trách nhiệm</a></li>
+        </ul>
+      </aside>
+
+      <article class="article-body">
+        <section id="muc-tieu" class="content-block">
+          <h2 class="serif">1. Mục tiêu bài tập</h2>
+          <p>Trong suốt 4 năm theo học ngành <strong>Luật Kinh doanh</strong>, sinh viên phải xử lý hàng trăm văn bản quy phạm pháp luật, bản án, giáo trình, bài tập tình huống và tiểu luận nhóm. Nếu lưu trữ tự phát trên màn hình Desktop hay thư mục Downloads với những tên file kiểu <code>baocao_final_sua2.docx</code>, nguy cơ thất lạc tài liệu, nộp nhầm phiên bản cũ hoặc mất dữ liệu khi hỏng ổ cứng là rất lớn.</p>
+          <p>Mục tiêu của Bài 1 là thiết lập một <strong>kiến trúc thư mục khoa học, mở rộng được qua nhiều học kỳ</strong>, kết hợp <strong>quy tắc đặt tên tệp nhất quán, sáng tạo</strong> giúp truy xuất bất kỳ tài liệu nào trong vòng dưới 5 giây trên mọi hệ điều hành (macOS, Windows, Google Drive).</p>
+        </section>
+
+        <section id="cau-truc" class="content-block">
+          <h2 class="serif">2. Kiến trúc thư mục theo mô hình PARA kết hợp Học kỳ K70</h2>
+          <p>Thay vì phân loại cứng nhắc theo định dạng tệp (như <em>Ảnh</em>, <em>PDF</em>, <em>Word</em> — vốn khiến tài liệu của cùng một môn học bị xé lẻ ở nhiều nơi), mình áp dụng mô hình <strong>PARA</strong> (<em>Projects – Areas – Resources – Archives</em>) của Tiago Forte, cải biến thành <strong>6 phân hệ đánh số thứ tự cố định</strong> để thư mục luôn hiển thị đúng độ ưu tiên từ trên xuống dưới:</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Phân hệ gốc</th>
+                  <th>Chức năng quản trị dữ liệu</th>
+                  <th>Cấu trúc con điển hình</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>00_Inbox_TiepNhan</code></td>
+                  <td>Vùng đệm tiếp nhận tạm mọi tài liệu mới tải về; dọn sạch định kỳ vào tối Chủ nhật hằng tuần.</td>
+                  <td>Ghi chú nhanh, slide mới tải chưa phân loại</td>
+                </tr>
+                <tr>
+                  <td><code>01_HocTap_K70</code></td>
+                  <td>Khu vực học tập chính quy, phân tầng theo <em>Học kỳ → Mã môn học</em> để giữ nguyên ngữ cảnh từng học phần.</td>
+                  <td><code>HK1_2025-2026/NMCNS_...</code>, <code>LDS1_...</code>, <code>LKD_...</code></td>
+                </tr>
+                <tr>
+                  <td><code>02_NghienCuu_PhapLy</code></td>
+                  <td>Kho nghiên cứu chuyên đề xuyên suốt nhiều môn (Luật AI, Bảo vệ dữ liệu cá nhân, Thương mại điện tử).</td>
+                  <td><code>AI_Va_DuLieuCaNhan/</code> (Luật 91/2025, 134/2025, EU AI Act)</td>
+                </tr>
+                <tr>
+                  <td><code>03_DuAn_Nhom</code></td>
+                  <td>Tách riêng các dự án cộng tác để đồng bộ 1:1 với Google Drive dùng chung, tránh lẫn bài cá nhân.</td>
+                  <td><code>2026_Nhom04_HopDongDienTu/</code></td>
+                </tr>
+                <tr>
+                  <td><code>04_TaiLieu_ThamKhao</code></td>
+                  <td>Kho tài nguyên tái sử dụng lâu dài: quy chế đào tạo, biểu mẫu tiểu luận APA 7, bộ đề cương mẫu.</td>
+                  <td><code>BieuMau_Va_QuyDinh/</code></td>
+                </tr>
+                <tr>
+                  <td><code>99_LuuTru_Archive</code></td>
+                  <td>Lưu trữ lạnh các học kỳ hoặc hồ sơ đã kết thúc (mã số 99 luôn ghim cuối danh sách).</td>
+                  <td><code>2024-2025_DuBi_TuyenSinh/</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="quy-tac" class="content-block">
+          <h2 class="serif">3. Quy tắc đặt tên tệp sáng tạo và nhất quán</h2>
+          <p>Mọi tệp trong hệ thống đều tuân thủ công thức 5 thành phần chuẩn hóa, <strong>không dùng dấu tiếng Việt, không dùng khoảng trắng, không dùng ký tự đặc biệt</strong> (<code>/\:*?"&lt;&gt;|</code>) để bảo đảm tương thích tuyệt đối khi đồng bộ đám mây hoặc chạy lệnh terminal:</p>
+
+          <div class="code-box">
+            <button class="copy-btn" type="button">Sao chép công thức</button>
+            <pre>YYYYMMDD_[MaMon]_[LoaiTaiLieu]_[MoTaNganCamelCase]_v[X.Y].[ext]
+
+Ví dụ thực tế:
+• 20251005_NMCNS_BaiTap1_CauTrucThuMuc_v1.0.pdf
+• 20251018_NMCNS_BaiTap2_TimKiemHocThuat_CRAAP_v1.2.xlsx
+• 20251102_NMCNS_BaiTap3_PromptEngineering_IRAC_v2.0.docx
+• 20261229_NMCNS_DuAnCaNhan_DigitalPortfolio_FINAL.pdf</pre>
+          </div>
+
+          <h3>Giải thích cơ sở khoa học của từng thành phần</h3>
+          <ul>
+            <li><strong>Tiền tố ngày chuẩn ISO 8601 (<code>YYYYMMDD</code>):</strong> Khác với định dạng <code>DD-MM-YYYY</code> (bị sắp xếp lộn xộn theo chữ số ngày), <code>YYYYMMDD</code> giúp hệ điều hành tự động xếp tệp theo đúng trục thời gian lịch sử chỉ bằng sắp xếp theo tên (A → Z).</li>
+            <li><strong>Mã định danh môn học / cơ quan (<code>NMCNS</code>, <code>LDS1</code>, <code>QH15</code>, <code>VNUUL</code>):</strong> Giúp ngay cả khi tệp bị gửi riêng qua email hoặc mở từ cửa sổ Recent Files, người đọc vẫn biết ngay nguồn gốc môn học mà không cần mở file.</li>
+            <li><strong>Phân loại tài liệu (<code>BaiTap</code>, <code>DeCuong</code>, <code>VanBanLuat</code>, <code>BanThao</code>):</strong> Hỗ trợ tìm kiếm lọc nhanh trên Spotlight/Explorer (ví dụ gõ <code>VanBanLuat</code> là ra toàn bộ luật gốc).</li>
+            <li><strong>Kiểm soát phiên bản ngữ nghĩa (<code>v0.1</code> → <code>v1.0</code> → <code>v1.2</code> → <code>FINAL</code>):</strong> Quy ước <code>v0.x</code> cho bản nháp, <code>v1.0</code> cho bản hoàn chỉnh đầu tiên, tăng số thập phân khi chỉnh sửa nhỏ và chỉ gắn nhãn <code>FINAL</code> cho bản nộp chính thức.</li>
+          </ul>
+        </section>
+
+        <section id="minh-chung" class="content-block">
+          <h2 class="serif">4. Ảnh chụp minh chứng thực tế trên hệ thống tệp</h2>
+          <p>Cấu trúc thư mục đầy đủ gồm 6 phân hệ chính, 12 thư mục con và 20 tệp mẫu đã được khởi tạo trực tiếp trên hệ thống tệp cục bộ (<code>25063069_NguyenHuyDung_HocTap</code>) và xác thực cấu trúc cây bằng lệnh hệ thống:</p>
+
+          <figure class="evidence-figure">
+            <img src="assets/images/bai1-folders.png" alt="Ảnh chụp cấu trúc thư mục PARA + K70 và lệnh tree xác thực hệ thống tệp">
+            <figcaption class="evidence-caption">
+              <span><strong>Hình 1.1:</strong> Minh chứng cấu trúc thư mục học tập K70 theo mô hình PARA, danh sách tệp chuẩn ISO 8601 và đầu ra cây thư mục thực tế.</span>
+              <span class="zoom-hint">🔍 Bấm ảnh để phóng to</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="phan-tich" class="content-block">
+          <h2 class="serif">5. Phân tích sâu về tổ chức dữ liệu &amp; chiến lược sao lưu 3-2-1</h2>
+          <p>Một hệ thống thư mục tốt chỉ thực sự phát huy giá trị khi gắn liền với <strong>vòng đời dữ liệu (Data Lifecycle)</strong> và <strong>an toàn dữ liệu</strong>. Qua thực hành, mình rút ra ba nguyên tắc quản trị cốt lõi:</p>
+          <ol>
+            <li><strong>Độ sâu thư mục tối ưu (tối đa 3–4 cấp):</strong> Việc lồng quá 5 cấp thư mục làm chậm thao tác điều hướng và dễ gây lỗi vượt giới hạn độ dài đường dẫn trên Windows. Cấu trúc <code>Phân hệ → Học kỳ → Môn học → Tệp</code> cân bằng tốt giữa độ chi tiết và tốc độ truy cập.</li>
+            <li><strong>Nguyên tắc "Một nguồn chân lý duy nhất" (Single Source of Truth):</strong> Không lưu bản sao trùng lặp của cùng một đạo luật ở 3 môn học khác nhau; mọi văn bản pháp luật dùng chung được tập trung tại <code>02_NghienCuu_PhapLy</code> để tránh dùng nhầm văn bản hết hiệu lực.</li>
+            <li><strong>Chiến lược sao lưu 3-2-1 chống mất mát dữ liệu:</strong> Duy trì đồng thời <strong>3 bản sao</strong> dữ liệu quan trọng trên <strong>2 phương tiện lưu trữ khác nhau</strong> (ổ SSD nội bộ MacBook + ổ cứng di động rời) và <strong>1 bản sao ngoại vi trên đám mây</strong> (Google Drive đồng bộ tự động). Nhờ vậy, kể cả khi máy tính gặp sự cố phần cứng sát hạn nộp tiểu luận, toàn bộ dữ liệu học tập vẫn khôi phục được trong vài phút.</li>
+          </ol>
+
+          <div class="callout green">
+            <strong>Kết quả đạt được sau khi áp dụng:</strong> Thời gian tìm kiếm lại một tài liệu cũ giảm từ trung bình 2–3 phút xuống dưới 5 giây; loại bỏ hoàn toàn tình trạng ghi đè nhầm bản nháp khi làm bài nhóm.
+          </div>
+        </section>
+
+        <nav class="pager" aria-label="Điều hướng giữa các bài">
+          <a class="pager-card" href="projects.html">
+            <div class="pager-dir">← Quay lại</div>
+            <div class="pager-title">Trang Tổng quan Dự án</div>
+          </a>
+          <a class="pager-card next" href="bai-2.html">
+            <div class="pager-dir">Bài tiếp theo →</div>
+            <div class="pager-title">Bài 2: Tìm kiếm &amp; Đánh giá Thông tin</div>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Digital Portfolio — Nguyễn Huy Dũng (MSSV: 25063069)</div>
+        <div>K70 Luật Kinh doanh • Trường Đại học Luật, ĐHQGHN</div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Giới thiệu</a>
+        <a href="projects.html">Dự án (6 Bài)</a>
+        <a href="reflection.html">Tổng kết</a>
+        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
