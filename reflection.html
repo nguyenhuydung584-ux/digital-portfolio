@@ -3,54 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang Tổng kết &amp; Đánh giá Bản thân | Digital Portfolio — Nguyễn Huy Dũng</title>
+  <title>Trang Tổng kết — Digital Portfolio | Nguyễn Huy Dũng</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="read-progress"></div>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  <div class="read-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">HD</span>
+        <span class="brand-mark" aria-hidden="true">HD</span>
         <span class="brand-text">
           <span class="brand-name">Nguyễn Huy Dũng</span>
-          <span class="brand-sub">Digital Portfolio • MSSV: 25063069</span>
+          <span class="brand-sub">MSSV 25063069 · VNU-UL</span>
         </span>
       </a>
-      <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <button class="nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">
+        <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="index.html">Giới thiệu</a>
-        <a href="projects.html">Dự án (6 Bài)</a>
+        <a href="projects.html">Dự án</a>
         <a href="reflection.html" class="active">Tổng kết</a>
-        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Tải bản PDF</a>
+        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Tải bản PDF
+        </a>
       </nav>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <span>Trang Tổng kết</span></div>
-      <h1>Trang Tổng kết &amp; Đánh giá Sự trưởng thành Bản thân</h1>
-      <p>Nhìn lại toàn bộ hành trình 12 tuần thực hiện 6 bài tập bắt buộc trên VNU LMS (cùng bài thực hành tự động hóa Zapier Tuần 11) và xâu chuỗi thành một Digital Portfolio thống nhất.</p>
+      <nav class="breadcrumb" aria-label="Đường dẫn trang"><a href="index.html">Giới thiệu</a><span>/</span><span>Tổng kết</span></nav>
+      <div class="dossier-index"><span class="sig">§ 07</span><span class="dossier-rule" aria-hidden="true"></span><span>Phản tư cá nhân &amp; Định hướng dài hạn</span></div>
+      <h1>Tổng kết và đánh giá sự trưởng thành</h1>
+      <p>Nhìn lại toàn bộ hành trình 12 tuần thực hiện 6 bài tập bắt buộc trên VNU LMS (cùng thực hành tự động hóa Zapier Tuần 11) và xâu chuỗi thành một Digital Portfolio nhất quán.</p>
       <div class="banner-meta">
-        <span class="bmeta-pill">Phản tư cá nhân (Reflection)</span>
-        <span class="bmeta-pill">Trước vs Sau học phần</span>
-        <span class="bmeta-pill">Lộ trình áp dụng 3 giai đoạn</span>
+        <span>Phản tư học thuật</span>
+        <span>Đối chiếu Trước và Sau học phần</span>
+        <span>Lộ trình ứng dụng 3 giai đoạn</span>
       </div>
     </div>
   </section>
 
-  <main class="section">
+  <main id="main-content" class="section">
     <div class="container">
       <section class="content-block">
-        <h2 class="serif">1. Trải nghiệm và cảm nhận cá nhân về quá trình xây dựng Portfolio</h2>
-        <p>Khi nhìn lại từng cột mốc nộp bài xuyên suốt học kỳ — từ 12 ảnh chụp thao tác File Explorer trên ổ đĩa D: ngày 19/10/2026 (<strong>Bài 1</strong>), bảng đánh giá 14 nguồn tài liệu về <em>Bình đẳng giới trong lao động ở Việt Nam</em> ngày 25/10 (<strong>Bài 2</strong>), chuỗi 9 thực nghiệm Prompt Engineering (<strong>Bài 3</strong>), tuần làm việc nhóm 5 người trên Trello/Google Docs/Meet tháng 11 (<strong>Bài 4</strong>), dự án sáng tạo Cẩm nang pháp lý bằng 3 công cụ AI (<strong>Bài 5</strong>), đến báo cáo nghiên cứu Thông tư 49/2026/TT-BGDĐT cùng Infographic Đèn giao thông ngày 13/12 (<strong>Bài 6</strong>) — mình nhận ra giá trị lớn nhất của Portfolio không nằm ở từng bài rời rạc mà ở <strong>mạch kết nối tư duy số xuyên suốt</strong>.</p>
-        <p>Đặc biệt, việc tự rà soát lại các bài đã nộp để đưa lên website đã giúp mình phát hiện và khắc phục ngay những thiếu sót trước đây (như bổ sung hệ toán tử tìm kiếm cho 14 nguồn Bài 2, hoàn chỉnh các mục minh chứng còn trống của Bài 4 và chuẩn hóa bản khai báo minh bạch ở Bài 6). Đó chính là trải nghiệm học tập thực chất nhất của quá trình làm Portfolio.</p>
+        <h2>1. Trải nghiệm cá nhân về quá trình xây dựng Portfolio</h2>
+        <p>Khi nhìn lại từng cột mốc nộp bài xuyên suốt học kỳ — từ 12 ảnh chụp thao tác File Explorer trên ổ đĩa D: ngày 19/10/2026 (Bài 1), bảng đánh giá 14 nguồn tài liệu về Bình đẳng giới trong lao động ở Việt Nam ngày 25/10 (Bài 2), chuỗi 9 thực nghiệm Prompt Engineering (Bài 3), tuần làm việc nhóm 5 người trên Trello, Google Docs và Google Meet tháng 11 (Bài 4), dự án sáng tạo Cẩm nang pháp lý bằng 3 công cụ AI (Bài 5), đến báo cáo nghiên cứu Thông tư 49/2026/TT-BGDĐT cùng Infographic Đèn giao thông ngày 13/12 (Bài 6) — giá trị lớn nhất của Portfolio nằm ở mạch kết nối tư duy số xuyên suốt chứ không chỉ là 6 bài tập rời rạc.</p>
+        <p>Việc rà soát lại toàn bộ các bài đã nộp để hệ thống hóa lên website giúp mình nhận diện và khắc phục ngay những điểm còn thiếu sót (bổ sung hệ toán tử tìm kiếm cho 14 nguồn Bài 2, hoàn thiện nhật ký minh chứng của Bài 4, bổ sung trọn vẹn Bài 3, Bài 5, Bài 7D và chuẩn hóa bản khai báo minh bạch ở Bài 6).</p>
       </section>
 
       <section class="content-block">
-        <h2 class="serif">2. Kiến thức, kỹ năng cốt lõi và sự trưởng thành (Trước vs Sau học phần)</h2>
+        <h2>2. Kiến thức, kỹ năng cốt lõi và sự trưởng thành</h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -68,23 +75,23 @@
               </tr>
               <tr>
                 <td><strong>Tìm kiếm &amp; Đánh giá</strong></td>
-                <td>Tìm tài liệu bằng câu tự nhiên, ít kiểm tra đơn vị công tác tác giả hay hiệu lực luật.</td>
+                <td>Tìm tài liệu bằng câu tự nhiên, ít kiểm tra đơn vị công tác tác giả hay hiệu lực văn bản luật.</td>
                 <td>Phối hợp 6 toán tử nâng cao và chấm định lượng 14 nguồn theo thang T/X/P/C/U phân nhóm A/B/C chuẩn Harvard.</td>
               </tr>
               <tr>
                 <td><strong>Prompt Engineering</strong></td>
-                <td>Viết câu lệnh ngắn 1 dòng, dễ gặp lỗi AI trộn lẫn luật cũ/luật mới và ảo giác điều khoản.</td>
+                <td>Viết câu lệnh ngắn một dòng, dễ gặp lỗi AI trộn lẫn luật cũ/luật mới và ảo giác điều khoản.</td>
                 <td>Làm chủ 3 cấp độ Prompt (R-C-T-F-C, Chain-of-Thought, Few-shot) cho 3 tác vụ học tập và hiểu rõ cơ chế LLM.</td>
               </tr>
               <tr>
                 <td><strong>Cộng tác &amp; Sáng tạo AI</strong></td>
                 <td>Gửi file nhóm qua chat, thiếu công cụ quản trị tiến độ; ngại tự thiết kế ấn phẩm học thuật.</td>
-                <td>Vận hành đồng bộ 4 công cụ nhóm (Trello, Docs, Drive, Meet/Discord), phối hợp 3 công cụ AI với &gt;55% đóng góp cá nhân và thiết kế được quy trình tự động Zapier (Tuần 11).</td>
+                <td>Vận hành đồng bộ 4 công cụ nhóm (Trello, Docs, Drive, Meet/Discord), phối hợp 3 công cụ AI với trên 55% đóng góp cá nhân và thiết kế quy trình Zapier (Tuần 11).</td>
               </tr>
               <tr>
                 <td><strong>Đạo đức &amp; Liêm chính</strong></td>
-                <td>Nhận thức mơ hồ về ranh giới giữa nhờ AI hỗ trợ và gian lận học thuật.</td>
-                <td>Nắm vững Thông tư 49/2026/TT-BGDĐT, thực hành kiểm chứng số liệu nghiên cứu gốc và tuân thủ Bộ 7 nguyên tắc + phép thử "không có AI có giải thích được không?".</td>
+                <td>Nhận thức chưa rõ ranh giới giữa nhờ AI hỗ trợ và gian lận học thuật.</td>
+                <td>Nắm vững Thông tư 49/2026/TT-BGDĐT, kiểm chứng số liệu nghiên cứu gốc và áp dụng Bộ 7 nguyên tắc cùng phép thử tự giải thích.</td>
               </tr>
             </tbody>
           </table>
@@ -93,52 +100,58 @@
 
       <div class="grid-2" style="margin-bottom:24px;">
         <section class="content-block" style="margin-bottom:0;">
-          <h2 class="serif">3. Những điểm tâm đắc nhất</h2>
+          <h2>3. Những điểm tâm đắc nhất</h2>
           <ul>
-            <li><strong>Mạch liên kết chủ đề Luật Lao động &amp; Luật Kinh doanh xuyên suốt:</strong> 14 nguồn tài liệu về <em>Bình đẳng giới trong lao động</em> (Bài 2) được tái sử dụng trực tiếp làm dữ liệu cho Prompt Engineering (Bài 3) và sản phẩm Poster Cẩm nang Pháp lý (Bài 5).</li>
-            <li><strong>Thói quen kiểm chứng 100% số liệu gốc từ Bài 6:</strong> Tự phát hiện các lỗi diễn đạt tinh vi của AI khi tóm tắt nghiên cứu của <em>Kestin et al. (2025)</em> và <em>Shen &amp; Tamkin (2026)</em> giúp mình hiểu sâu vì sao con người luôn phải kiểm duyệt đầu ra AI.</li>
-            <li><strong>Phép thử Đèn giao thông (Xanh – Vàng – Đỏ) và Quy tắc 20 phút nghĩ trước khi hỏi AI:</strong> Là công cụ thực hành cực kỳ đơn giản nhưng hiệu quả để tránh rơi vào trạng thái "lười siêu nhận thức".</li>
+            <li><strong>Mạch liên kết chủ đề Luật Lao động &amp; Luật Kinh doanh xuyên suốt:</strong> 14 nguồn tài liệu về Bình đẳng giới trong lao động (Bài 2) được tái sử dụng trực tiếp làm dữ liệu cho Prompt Engineering (Bài 3) và sản phẩm Poster Cẩm nang Pháp lý (Bài 5).</li>
+            <li><strong>Thói quen kiểm chứng 100% số liệu gốc từ Bài 6:</strong> Tự phát hiện hai lỗi diễn đạt số liệu của AI khi tóm tắt nghiên cứu của Kestin et al. (2025) và Shen &amp; Tamkin (2026) khẳng định vai trò không thể thay thế của người kiểm duyệt.</li>
+            <li><strong>Hệ Đèn giao thông (Xanh – Vàng – Đỏ) và Quy tắc 20 phút tự nghĩ trước khi mở AI:</strong> Công cụ thực hành rõ ràng để ngăn trạng thái lười siêu nhận thức.</li>
           </ul>
         </section>
 
         <section class="content-block" style="margin-bottom:0;">
-          <h2 class="serif">4. Thách thức đã gặp &amp; Cách vượt qua</h2>
+          <h2>4. Thách thức đã gặp và cách vượt qua</h2>
           <ul>
-            <li><strong>Đồng bộ hóa các bài làm thực hiện ở nhiều thời điểm khác nhau:</strong> Một số bài đầu kỳ còn thiếu minh chứng hoặc trình bày chưa thống nhất. <em>Cách vượt qua:</em> Chuẩn hóa lại toàn bộ ảnh minh chứng, bổ sung trọn vẹn các bài còn thiếu (Bài 3, Bài 5, Bài 7D) và dựng website thống nhất phong cách.</li>
-            <li><strong>Khắc phục lỗi chữ tiếng Việt &amp; sai điều luật khi sáng tạo với AI:</strong> Ở Bài 5, ảnh AI thuần túy bị vỡ dấu tiếng Việt và văn bản AI nhầm BLLĐ 2012 với 2019. <em>Cách vượt qua:</em> Tách quy trình 3 phiên bản v1 → v2 → FINAL, đối chiếu BLLĐ 2019 gốc và hoàn thiện bố cục bằng công cụ thiết kế.</li>
-            <li><strong>Cân bằng độ sâu nội dung trên cả Web và PDF A4:</strong> Tổ chức cấu trúc đa trang có mục lục sticky, phóng to ảnh Lightbox trên web và dàn trang A4 sạch không vỡ bảng ở bản PDF.</li>
+            <li><strong>Đồng bộ hóa các bài làm thực hiện ở nhiều tuần khác nhau:</strong> Rà soát toàn bộ bài đã nộp trên LMS, chuẩn hóa ảnh minh chứng, hoàn thành nốt các bài còn thiếu (Bài 3, Bài 5, Bài 7D) và đặt vào một kiến trúc thống nhất.</li>
+            <li><strong>Lỗi chữ tiếng Việt và nhầm điều luật khi dùng AI tạo nội dung:</strong> Ở Bài 5, ảnh AI thuần túy làm biến dạng dấu tiếng Việt và văn bản nháp nhầm BLLĐ 2012 với 2019; giải pháp là tách quy trình 3 phiên bản v1 → v2 → FINAL và kiểm chứng 100% theo luật gốc.</li>
+            <li><strong>Cân bằng chiều sâu nội dung trên cả Web và bản in PDF A4:</strong> Thiết kế giao diện đọc tập trung có mục lục bám cuộn trên web song hành bản PDF 9 trang cân đối.</li>
           </ul>
         </section>
       </div>
 
       <section class="content-block">
-        <h2 class="serif">5. Lộ trình áp dụng kỹ năng số &amp; AI vào học tập và sự nghiệp tương lai</h2>
-        <div class="grid-3" style="margin-top:18px;">
-          <div class="card" style="box-shadow:none;background:#F8FAFC;">
-            <div class="card-icon">📚</div>
-            <h3>Giai đoạn 1: Đại học (2026–2029)</h3>
-            <p>Duy trì hệ thống thư mục PARA + ISO 8601 suốt 8 học kỳ tại VNU-UL; áp dụng thang đánh giá nguồn T/X/P/C/U, kỹ thuật Prompt R-C-T-F-C và Bộ 7 nguyên tắc AI cho nghiên cứu khoa học sinh viên, diễn án (Moot Court) và khóa luận tốt nghiệp.</p>
+        <h2>5. Lộ trình áp dụng kỹ năng số và AI trong tương lai</h2>
+        <div class="grid-3" style="margin-top:20px;">
+          <div class="card">
+            <div class="card-head">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <h3>Đại học (2026–2029)</h3>
+            </div>
+            <p>Duy trì hệ thư mục PARA + ISO 8601 suốt 8 học kỳ tại VNU-UL; áp dụng thang đánh giá T/X/P/C/U, kỹ thuật Prompt R-C-T-F-C và Bộ 7 nguyên tắc AI cho nghiên cứu khoa học sinh viên, diễn án (Moot Court) và khóa luận tốt nghiệp.</p>
           </div>
-          <div class="card" style="box-shadow:none;background:#F8FAFC;">
-            <div class="card-icon gold">⚖️</div>
-            <h3>Giai đoạn 2: Thực tập Pháp chế (2028–2029)</h3>
-            <p>Vận dụng thành thạo quản trị nhóm trên Trello/Google Docs (Version History, Suggesting Mode), quy trình ẩn danh hóa dữ liệu hồ sơ khách hàng và tự động hóa tác vụ hành chính bằng Zapier (từ Bài 7D).</p>
+          <div class="card">
+            <div class="card-head">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <h3>Thực tập Pháp chế (2028–2029)</h3>
+            </div>
+            <p>Vận dụng thành thạo quy trình cộng tác Trello và Google Docs (Version History, Suggesting Mode), quy tắc ẩn danh dữ liệu hồ sơ khách hàng và tự động hóa tác vụ hành chính bằng Zapier từ Bài 7D.</p>
           </div>
-          <div class="card" style="box-shadow:none;background:#F8FAFC;">
-            <div class="card-icon green">🚀</div>
-            <h3>Giai đoạn 3: Sự nghiệp LegalTech</h3>
-            <p>Phát triển chuyên sâu theo hướng <strong>Luật sư Doanh nghiệp / Chuyên viên Pháp chế Công nghệ</strong> — biết cách kết hợp tư duy pháp lý chuẩn xác với năng lực làm chủ AI và tuân thủ quy định quản trị dữ liệu hiện đại.</p>
+          <div class="card">
+            <div class="card-head">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <h3>Sự nghiệp LegalTech</h3>
+            </div>
+            <p>Phát triển chuyên sâu theo hướng Luật sư Doanh nghiệp hoặc Chuyên viên Pháp chế Công nghệ — kết hợp tư duy pháp lý chuẩn xác với năng lực làm chủ AI và tuân thủ quy định quản trị dữ liệu.</p>
           </div>
         </div>
 
-        <nav class="pager" aria-label="Điều hướng">
+        <nav class="pager" aria-label="Điều hướng trang">
           <a class="pager-card" href="bai-6.html">
             <div class="pager-dir">← Xem lại</div>
-            <div class="pager-title">Bài 6: Sử dụng AI có Trách nhiệm</div>
+            <div class="pager-title">Bài 6: Sử dụng AI có trách nhiệm</div>
           </a>
           <a class="pager-card next" href="index.html">
             <div class="pager-dir">Về đầu trang →</div>
-            <div class="pager-title">Trang Giới thiệu (Trang chủ)</div>
+            <div class="pager-title">Trang Giới thiệu</div>
           </a>
         </nav>
       </section>
@@ -148,15 +161,15 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <div class="footer-brand">Digital Portfolio — Nguyễn Huy Dũng (MSSV: 25063069)</div>
-        <div>K70 Luật Kinh doanh • Trường Đại học Luật, ĐHQGHN</div>
+        <div class="footer-brand">Nguyễn Huy Dũng · MSSV 25063069</div>
+        <div>K70 Luật Kinh doanh · Trường Đại học Luật, ĐHQGHN</div>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Liên kết chân trang">
         <a href="index.html">Giới thiệu</a>
-        <a href="projects.html">Dự án (6 Bài)</a>
+        <a href="projects.html">Dự án</a>
         <a href="reflection.html">Tổng kết</a>
         <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
-      </div>
+      </nav>
     </div>
   </footer>
 

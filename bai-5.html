@@ -7,41 +7,43 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="read-progress"></div>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+<div class="read-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">HD</span>
-        <span class="brand-text">
-          <span class="brand-name">Nguyễn Huy Dũng</span>
-          <span class="brand-sub">Digital Portfolio • MSSV: 25063069</span>
-        </span>
-      </a>
-      <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="index.html">Giới thiệu</a>
-        <a href="projects.html" class="active">Dự án (6 Bài)</a>
-        <a href="reflection.html">Tổng kết</a>
-        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Tải bản PDF</a>
-      </nav>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">HD</span>
+      <span class="brand-text">
+        <span class="brand-name">Nguyễn Huy Dũng</span>
+        <span class="brand-sub">MSSV 25063069 · VNU-UL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html" class="active">Dự án</a>
+      <a href="reflection.html">Tổng kết</a>
+      <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Tải bản PDF</a>
+    </nav>
+  </div>
+</header>
 
   <section class="page-banner">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 5</span></div>
+      <div class="dossier-index"><span class="sig">§ 05</span><span class="dossier-rule" aria-hidden="true"></span><span>Bài tập thành phần 5 / 6</span></div>
       <h1>Bài 5 — Sáng tạo Nội dung Số với 3 Công cụ AI Tạo sinh</h1>
       <p><strong>Bài tập 2 của mục 5.4 (Chương 5: Sáng tạo nội dung số)</strong> — Dự án truyền thông pháp lý <em>"Bình đẳng giới &amp; Môi trường làm việc an toàn cho sinh viên mới ra trường"</em> (kết nối trực tiếp nghiên cứu Bài 2), phối hợp ChatGPT/Gemini + DALL-E 3 + Canva AI qua 3 phiên bản trung gian với trên 55% đóng góp sáng tạo cá nhân.</p>
       <div class="banner-meta">
-        <span class="bmeta-pill">3 Công cụ AI (Văn bản • Hình ảnh • Thiết kế)</span>
-        <span class="bmeta-pill">3 Phiên bản v1 → v2 → FINAL</span>
-        <span class="bmeta-pill"><a href="weekly_assignments/Bai5_Muc5.4_SangTaoNoiDungVoiAI_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener" style="color:#FBBF24;font-weight:800;">↓ Tải Báo cáo Bài 5 (PDF)</a></span>
+        <span>3 Công cụ AI (Văn bản • Hình ảnh • Thiết kế)</span>
+        <span>3 Phiên bản v1 → v2 → FINAL</span>
+        <span><a href="weekly_assignments/Bai5_Muc5.4_SangTaoNoiDungVoiAI_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener" >↓ Tải Báo cáo Bài 5 (PDF)</a></span>
       </div>
     </div>
   </section>
 
-  <main class="article-wrap">
+  <main id="main-content" class="article-wrap">
     <div class="container article-grid">
       <aside class="toc-box" aria-label="Mục lục bài viết">
         <div class="toc-title">Nội dung Bài 5</div>
@@ -55,52 +57,52 @@
         <hr class="toc-divider">
         <div class="toc-title">Chuyển nhanh bài</div>
         <ul class="toc-list">
-          <li><a href="bai-1.html">○ Bài 1: Quản lý tệp</a></li>
-          <li><a href="bai-2.html">○ Bài 2: Tìm kiếm học thuật</a></li>
-          <li><a href="bai-3.html">○ Bài 3: Prompt Engineering</a></li>
-          <li><a href="bai-4.html">○ Bài 4: Hợp tác trực tuyến</a></li>
-          <li><a href="bai-5.html" style="color:#1D4ED8;font-weight:800;">● Bài 5: Sáng tạo với AI</a></li>
-          <li><a href="bai-6.html">○ Bài 6: AI có trách nhiệm</a></li>
+          <li><a href="bai-1.html">Bài 1: Quản lý tệp</a></li>
+          <li><a href="bai-2.html">Bài 2: Tìm kiếm học thuật</a></li>
+          <li><a href="bai-3.html">Bài 3: Prompt Engineering</a></li>
+          <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+          <li><a href="bai-5.html" class="is-current">§ Bài 5: Sáng tạo với AI</a></li>
+          <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
         </ul>
       </aside>
 
       <article class="article-body">
         <section id="y-tuong" class="content-block">
-          <h2 class="serif">1. Ý tưởng dự án và sự liên kết xuyên suốt với Bài 2</h2>
+          <h2 >1. Ý tưởng dự án và sự liên kết xuyên suốt với Bài 2</h2>
           <p>Thay vì làm một sản phẩm rời rạc, mình chuyển hóa trực tiếp 14 nguồn tài liệu pháp lý đã thẩm định ở <a href="bai-2.html">Bài 2</a> (<strong>Bộ luật Lao động 2019 — Luật số 45/2019/QH14</strong>, <strong>Luật Bình đẳng giới 2006</strong>, báo cáo <strong>ILO 2025</strong> và nghiên cứu của <em>Nguyen &amp; Le 2021</em>) thành dự án truyền thông số thiết thực cho sinh viên chuẩn bị thực tập và ra trường: <strong>"Cẩm nang Pháp lý Sinh viên: Bình đẳng giới &amp; Môi trường làm việc an toàn"</strong>.</p>
           <p>Sản phẩm đầu ra gồm <strong>Poster Cẩm nang độ phân giải 2K</strong>, <strong>Bài viết truyền thông học thuật</strong> và <strong>Sơ đồ tiến trình 3 phiên bản trung gian</strong> ghi lại đầy đủ cách phối hợp 3 nhóm công cụ AI tạo sinh khác nhau.</p>
         </section>
 
         <section id="san-pham" class="content-block">
-          <h2 class="serif">2. Trưng bày Sản phẩm Nội dung Số Hoàn thiện (Phiên bản FINAL)</h2>
+          <h2 >2. Trưng bày Sản phẩm Nội dung Số Hoàn thiện (Phiên bản FINAL)</h2>
           <figure class="evidence-figure">
             <img src="assets/images/bai5-poster.png" alt="Poster hoàn thiện Bình đẳng giới và Môi trường làm việc an toàn theo Bộ luật Lao động 2019">
             <figcaption class="evidence-caption">
               <span><strong>Hình 5.1 (Sản phẩm chính — FINAL):</strong> Poster Cẩm nang Pháp lý 2K hệ thống hóa 4 quyền bảo vệ cốt lõi theo Điều 3(9), 8(1), 35(2)(d), 90(3) và 118 Bộ luật Lao động 2019.</span>
-              <span class="zoom-hint">🔍 Bấm ảnh để phóng to</span>
+              <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Phóng to ảnh</span>
             </figcaption>
           </figure>
 
-          <div class="callout gold">
+          <div class="callout seal">
             <h3 style="margin-top:0;color:#0F172A;">Bài viết truyền thông đồng bộ Poster (Biên tập hoàn thiện bởi Nguyễn Huy Dũng)</h3>
             <p>Bước vào môi trường công sở lần đầu, nhiều sinh viên chỉ chú ý đến mức lương thử việc mà quên mất quyền được làm việc trong môi trường bình đẳng và an toàn. Theo <strong>Bộ luật Lao động 2019 (Luật số 45/2019/QH14)</strong>, mọi hành vi phân biệt đối xử về giới tính trong tuyển dụng, trả lương hay thăng tiến đều bị nghiêm cấm (Điều 8, Điều 90).</p>
-            <p style="margin-bottom:0;">Đặc biệt, nếu đối mặt với hành vi quấy rối tình dục tại nơi làm việc (Điều 3 khoản 9), người lao động có quyền <strong>đơn phương chấm dứt hợp đồng ngay lập tức không cần báo trước</strong> theo Điều 35 khoản 2 điểm d. Hãy chủ động đọc kỹ Nội quy lao động (Điều 118), lưu giữ chứng cứ và lên tiếng đúng quy trình để tự bảo vệ mình!</p>
+            <p style="margin-bottom:0;">Đặc biệt, nếu đối mặt với hành vi quấy rối tình dục tại nơi làm việc (Điều 3 khoản 9), người lao động có quyền <strong>đơn phương chấm dứt hợp đồng ngay lập tức không cần báo trước</strong> theo Điều 35 khoản 2 điểm d. Hãy chủ động đọc kỹ Nội quy lao động (Điều 118), lưu giữ chứng cứ và lên tiếng đúng quy trình để tự bảo vệ mình.</p>
           </div>
         </section>
 
         <section id="phien-ban" class="content-block">
-          <h2 class="serif">3. Minh chứng tiến trình 3 phiên bản trung gian &amp; quá trình chỉnh sửa</h2>
+          <h2 >3. Minh chứng tiến trình 3 phiên bản trung gian &amp; quá trình chỉnh sửa</h2>
           <figure class="evidence-figure">
             <img src="assets/images/bai5-infographic.png" alt="Tiến trình 3 phiên bản trung gian v1 v2 FINAL và so sánh 3 công cụ AI tạo sinh">
             <figcaption class="evidence-caption">
               <span><strong>Hình 5.2 (Quá trình sản xuất):</strong> Tiến trình chuyển hóa từ bản nháp thô AI (v1) → kiểm chứng luật &amp; biên tập con người (v2) → hoàn thiện FINAL (&gt;55% đóng góp cá nhân) cùng đánh giá 3 công cụ AI.</span>
-              <span class="zoom-hint">🔍 Bấm ảnh để phóng to</span>
+              <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Phóng to ảnh</span>
             </figcaption>
           </figure>
         </section>
 
         <section id="so-sanh" class="content-block">
-          <h2 class="serif">4. So sánh chuyên sâu 3 nhóm công cụ AI tạo sinh đã sử dụng</h2>
+          <h2 >4. So sánh chuyên sâu 3 nhóm công cụ AI tạo sinh đã sử dụng</h2>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>Tiêu chí</th><th>ChatGPT / Gemini (AI Văn bản)</th><th>DALL-E 3 (AI Hình ảnh)</th><th>Canva AI (AI Thiết kế)</th></tr></thead>
@@ -115,7 +117,7 @@
         </section>
 
         <section id="dao-duc" class="content-block">
-          <h2 class="serif">5. Phân tích vai trò AI, thay đổi quy trình sáng tạo &amp; vấn đề đạo đức</h2>
+          <h2 >5. Phân tích vai trò AI, thay đổi quy trình sáng tạo &amp; vấn đề đạo đức</h2>
           <p><strong>Thay đổi quy trình sáng tạo:</strong> Phối hợp 3 công cụ AI theo mô hình <em>Human-in-the-Loop</em> rút ngắn thời gian lên ý tưởng và dựng nháp từ 6–8 giờ xuống dưới 45 phút, giúp mình dồn hơn 70% công sức cho phần có giá trị cao nhất: kiểm chứng tính chính xác của điều luật và biên tập thông điệp thực tiễn.</p>
           <p><strong>Vấn đề đạo đức cần cân nhắc:</strong> Thứ nhất là <em>minh bạch công cụ</em> (ghi rõ ChatGPT, DALL-E 3, Canva AI ngay ở chân Poster); thứ hai là <em>bản quyền &amp; nguồn học thuật</em> (trích dẫn trung thực các nguồn từ Bài 2, không sao chép phong cách tác giả khác); thứ ba là <em>trách nhiệm với thông tin cộng đồng</em> (tuyệt đối không phát tán nội dung pháp lý chưa đối chiếu luật gốc).</p>
           <div class="callout">
@@ -138,19 +140,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="footer-brand">Digital Portfolio — Nguyễn Huy Dũng (MSSV: 25063069)</div>
-        <div>K70 Luật Kinh doanh • Trường Đại học Luật, ĐHQGHN</div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Giới thiệu</a>
-        <a href="projects.html">Dự án (6 Bài)</a>
-        <a href="reflection.html">Tổng kết</a>
-        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
-      </div>
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand">Nguyễn Huy Dũng · MSSV 25063069</div>
+      <div>K70 Luật Kinh doanh · Trường Đại học Luật, ĐHQGHN</div>
     </div>
-  </footer>
+    <nav class="footer-links" aria-label="Liên kết chân trang">
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html">Dự án</a>
+      <a href="reflection.html">Tổng kết</a>
+      <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
+    </nav>
+  </div>
+</footer>
 
   <script src="assets/js/main.js"></script>
 </body>

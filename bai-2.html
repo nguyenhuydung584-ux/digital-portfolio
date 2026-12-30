@@ -7,41 +7,43 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="read-progress"></div>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+<div class="read-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">HD</span>
-        <span class="brand-text">
-          <span class="brand-name">Nguyễn Huy Dũng</span>
-          <span class="brand-sub">Digital Portfolio • MSSV: 25063069</span>
-        </span>
-      </a>
-      <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="index.html">Giới thiệu</a>
-        <a href="projects.html" class="active">Dự án (6 Bài)</a>
-        <a href="reflection.html">Tổng kết</a>
-        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Tải bản PDF</a>
-      </nav>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">HD</span>
+      <span class="brand-text">
+        <span class="brand-name">Nguyễn Huy Dũng</span>
+        <span class="brand-sub">MSSV 25063069 · VNU-UL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html" class="active">Dự án</a>
+      <a href="reflection.html">Tổng kết</a>
+      <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Tải bản PDF</a>
+    </nav>
+  </div>
+</header>
 
   <section class="page-banner">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 2</span></div>
+      <div class="dossier-index"><span class="sig">§ 02</span><span class="dossier-rule" aria-hidden="true"></span><span>Bài tập thành phần 2 / 6</span></div>
       <h1>Bài 2 — Tìm kiếm và Đánh giá 14 Nguồn Học thuật: Bình đẳng giới trong Lao động ở Việt Nam</h1>
       <p><strong>Bài tập 2 của mục 2.4 (Chương 2: Khai thác dữ liệu và thông tin)</strong> — Ứng dụng linh hoạt 6 toán tử tìm kiếm nâng cao để thu thập và thẩm định <strong>14 tài liệu thật</strong> (7 bài báo khoa học, 3 báo cáo ILO, 2 sách chuyên khảo, 2 văn bản pháp luật) theo thang đo định lượng T/X/P/C/U (25 điểm) và danh mục chuẩn Harvard.</p>
       <div class="banner-meta">
-        <span class="bmeta-pill">6 Toán tử nâng cao</span>
-        <span class="bmeta-pill">14 Nguồn thật (Nhóm A / B / C)</span>
-        <span class="bmeta-pill">Thang đánh giá T/X/P/C/U</span>
+        <span>6 Toán tử nâng cao</span>
+        <span>14 Nguồn thật (Nhóm A / B / C)</span>
+        <span>Thang đánh giá T/X/P/C/U</span>
       </div>
     </div>
   </section>
 
-  <main class="article-wrap">
+  <main id="main-content" class="article-wrap">
     <div class="container article-grid">
       <aside class="toc-box" aria-label="Mục lục bài viết">
         <div class="toc-title">Nội dung Bài 2</div>
@@ -55,24 +57,24 @@
         <hr class="toc-divider">
         <div class="toc-title">Chuyển nhanh bài</div>
         <ul class="toc-list">
-          <li><a href="bai-1.html">○ Bài 1: Quản lý tệp</a></li>
-          <li><a href="bai-2.html" style="color:#1D4ED8;font-weight:800;">● Bài 2: Tìm kiếm học thuật</a></li>
-          <li><a href="bai-3.html">○ Bài 3: Prompt Engineering</a></li>
-          <li><a href="bai-4.html">○ Bài 4: Hợp tác trực tuyến</a></li>
-          <li><a href="bai-5.html">○ Bài 5: Sáng tạo với AI</a></li>
-          <li><a href="bai-6.html">○ Bài 6: AI có trách nhiệm</a></li>
+          <li><a href="bai-1.html">Bài 1: Quản lý tệp</a></li>
+          <li><a href="bai-2.html" class="is-current">§ Bài 2: Tìm kiếm học thuật</a></li>
+          <li><a href="bai-3.html">Bài 3: Prompt Engineering</a></li>
+          <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+          <li><a href="bai-5.html">Bài 5: Sáng tạo với AI</a></li>
+          <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
         </ul>
       </aside>
 
       <article class="article-body">
         <section id="pham-vi" class="content-block">
-          <h2 class="serif">1. Chủ đề nghiên cứu và hệ tiêu chí đánh giá (T/X/P/C/U)</h2>
+          <h2 >1. Chủ đề nghiên cứu và hệ tiêu chí đánh giá (T/X/P/C/U)</h2>
           <p>Trong bài tập nộp ngày 25/10/2026 (<code>binh-dang-gioi-trong-lao-dong-o-viet-nam-bang-danh-gia-nguon-tai-lieu.pdf</code>), mình lựa chọn chủ đề chuyên ngành Luật có tính thực tiễn và thách thức cao: <strong>"Bình đẳng giới trong lao động ở Việt Nam"</strong>, tập trung vào hai vấn đề nhức nhối là <em>(1) phân biệt đối xử theo giới trong tuyển dụng, thăng tiến, trả lương</em> và <em>(2) phòng, chống quấy rối tình dục tại nơi làm việc</em> dưới khung pháp lý của <strong>Luật Bình đẳng giới 2006</strong> và <strong>Bộ luật Lao động 2019</strong>.</p>
           <p>Mỗi nguồn tài liệu được chấm định lượng <strong>1–5 điểm trên 5 tiêu chí (tối đa 25 điểm)</strong>: <strong>T</strong> (Tác giả — chuyên môn &amp; đơn vị công tác), <strong>X</strong> (Cơ quan xuất bản — uy tín &amp; thẩm định), <strong>P</strong> (Phương pháp nghiên cứu), <strong>C</strong> (Trích dẫn &amp; DOI), <strong>U</strong> (Tính cập nhật so với pháp luật hiện hành). Phân hạng thành 3 nhóm: <strong>Nhóm A (21–25đ)</strong>, <strong>Nhóm B (16–20đ)</strong> và <strong>Nhóm C (&lt;16đ)</strong>.</p>
         </section>
 
         <section id="toan-tu" class="content-block">
-          <h2 class="serif">2. Chiến lược phối hợp 6 toán tử tìm kiếm nâng cao</h2>
+          <h2 >2. Chiến lược phối hợp 6 toán tử tìm kiếm nâng cao</h2>
           <p>Để khai thác đầy đủ cả 4 loại nguồn (cơ sở dữ liệu/tạp chí chuyên ngành, báo cáo tổ chức quốc tế ILO, sách chuyên khảo và văn bản pháp luật gốc), mình sử dụng chuỗi truy vấn song ngữ Anh – Việt kết hợp <strong>6 toán tử nâng cao</strong>:</p>
           <div class="code-box">
             <button class="copy-btn" type="button">Sao chép truy vấn</button>
@@ -88,18 +90,18 @@
         </section>
 
         <section id="minh-chung" class="content-block">
-          <h2 class="serif">3. Ảnh minh chứng kết quả tìm kiếm nâng cao &amp; bảng xếp hạng</h2>
+          <h2 >3. Ảnh minh chứng kết quả tìm kiếm nâng cao &amp; bảng xếp hạng</h2>
           <figure class="evidence-figure">
             <img src="assets/images/bai2-search.png" alt="Minh chứng tìm kiếm học thuật 6 toán tử nâng cao và xếp hạng 14 nguồn về Bình đẳng giới trong lao động">
             <figcaption class="evidence-caption">
               <span><strong>Hình 2.1:</strong> Truy vấn 6 toán tử nâng cao và bảng xếp hạng 14 tài liệu thật về <em>Bình đẳng giới trong lao động ở Việt Nam</em> theo thang điểm T/X/P/C/U.</span>
-              <span class="zoom-hint">🔍 Bấm ảnh để phóng to</span>
+              <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Phóng to ảnh</span>
             </figcaption>
           </figure>
         </section>
 
         <section id="bang-14" class="content-block">
-          <h2 class="serif">4. Bảng tổng hợp và xếp hạng đầy đủ 14 nguồn tài liệu đã thu thập</h2>
+          <h2 >4. Bảng tổng hợp và xếp hạng đầy đủ 14 nguồn tài liệu đã thu thập</h2>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -113,27 +115,27 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>1</td><td><strong>Bộ luật Lao động 2019 (Luật số 45/2019/QH14)</strong> — Quốc hội VN</td><td>5/4/5/5/4</td><td><strong>23</strong></td><td><span class="pill pill-green">A</span></td><td>Căn cứ pháp lý sơ cấp chính về quấy rối tình dục (Điều 3(9), 118) và chống phân biệt đối xử; cần luôn đối chiếu văn bản hợp nhất mới nhất.</td></tr>
-                <tr><td>2</td><td><strong>Luật Bình đẳng giới 2006 (Luật số 73/2006/QH11)</strong> — Quốc hội VN</td><td>5/4/5/5/3</td><td><strong>22</strong></td><td><span class="pill pill-green">A</span></td><td>Luật khung về bình đẳng giới nhưng đã ban hành hơn 20 năm; có điểm lệch thuật ngữ "giới" so với BLLĐ 2019.</td></tr>
-                <tr><td>3=</td><td><strong>ILO (2025), <em>Gender diagnostics in support of transforming employment frameworks in Viet Nam</em></strong> — ILO (07/03/2025)</td><td>4/5/3/3/5</td><td><strong>20</strong></td><td><span class="pill pill-blue">B</span></td><td>Rất cập nhật (2025), phân tích chênh lệch lương &amp; thăng tiến trong bối cảnh sửa Luật Việc làm; cần đọc kèm bản PDF gốc để xác minh sâu phương pháp.</td></tr>
-                <tr><td>3=</td><td><strong>Guney, Davies &amp; Lee (eds., 2022), <em>Towards Gender Equality in Law</em></strong> — Palgrave Macmillan (Open Access)</td><td>4/5/4/4/3</td><td><strong>20</strong></td><td><span class="pill pill-blue">B</span></td><td>Sách chuyên khảo NXB quốc tế uy tín, cung cấp khung lý thuyết so sánh pháp luật bình đẳng giới đa quốc gia.</td></tr>
-                <tr><td>5=</td><td><strong>ILO &amp; Navigos Search (2017), <em>Gender equality in recruitment and promotion practices in Viet Nam</em></strong> — ILO VN</td><td>3/5/5/3/2</td><td><strong>18</strong></td><td><span class="pill pill-blue">B</span></td><td>Phương pháp thực nghiệm mạnh (12.300 tin tuyển dụng, 350 nhà tuyển dụng, 150 ứng viên); số liệu 2015 đã cũ nhưng vẫn được giới nghiên cứu trích dẫn làm mốc so sánh.</td></tr>
-                <tr><td>5=</td><td><strong>Nguyen Thi Ngoc Uyen &amp; Le Nhat Bao (2021)</strong> — <em>VNUHCM Journal of Economics, Business and Law</em>, 5(SI2), tr. 50–58, DOI: 10.32508/stdjelm.v5iSI2.1078</td><td>4/4/4/3/3</td><td><strong>18</strong></td><td><span class="pill pill-blue">B</span></td><td>Tác giả uy tín (ĐH Luật TP.HCM &amp; SIU), có DOI chuẩn, chỉ ra rõ hạn chế mức phạt yếu và thiếu quy trình khiếu nại nội bộ.</td></tr>
-                <tr><td>7</td><td><strong>Lê Thị Hồng Liễu (2026)</strong> — <em>Tạp chí Dân chủ và Pháp luật</em>, số 1 (452), 05/2026</td><td>3/3/3/3/5</td><td><strong>17</strong></td><td><span class="pill pill-blue">B</span></td><td>Rất mới (2026), so sánh với pháp luật Australia và đề xuất thống nhất khái niệm "giới"; hạn chế là chưa tách riêng mục phương pháp.</td></tr>
-                <tr><td>8=</td><td><strong>Nguyễn Thị Ngọc Uyển (2025)</strong> — <em>Tạp chí Khoa học Kiểm sát</em>, số 02/2025</td><td>3/3/3/2/5</td><td><strong>16</strong></td><td><span class="pill pill-blue">B</span></td><td>Đối chiếu tốt với CEDAW và Công ước ILO 190; tuy nhiên số lượng tài liệu tham khảo còn ít (13 nguồn).</td></tr>
-                <tr><td>8=</td><td><strong>Le Bao Ngoc Pham</strong>, <em>Workplace Sexual Harassment in Vietnam: A Review of Current Legislation</em> — Tạp chí ĐH Kebangsaan Malaysia</td><td>3/3/4/3/3</td><td><strong>16</strong></td><td><span class="pill pill-blue">B</span></td><td>Nêu rõ phương pháp pháp lý học thuyết kết hợp xã hội – văn hóa; hạn chế là thiếu thông tin năm xuất bản đầy đủ trên trang lưu trữ.</td></tr>
-                <tr><td>8=</td><td><strong>Trịnh Thục Hiền (chủ biên)</strong>, <em>Hướng đến bản án nữ quyền Việt Nam</em> — NXB ĐHQG TP.HCM</td><td>4/3/4/3/2</td><td><strong>16</strong></td><td><span class="pill pill-blue">B</span></td><td>Sách song ngữ phân tích 6 bản án thực tiễn; chỉ có 1 vụ lao động và chưa có vụ quấy rối nên liên quan gián tiếp.</td></tr>
-                <tr><td>11=</td><td><strong>Phạm Vân Anh (2023)</strong> — <em>Tạp chí Quản lý nhà nước</em> (25/12/2023)</td><td>3/3/2/3/4</td><td><strong>15</strong></td><td><span class="pill pill-gold">C</span></td><td>Bàn về lao động nữ trong chuyển đổi số có dẫn CEDAW &amp; ILO, nhưng không trình bày mục phương pháp nghiên cứu.</td></tr>
-                <tr><td>11=</td><td><strong>Phạm Tuấn Anh (2025)</strong> — <em>Tạp chí Pháp luật về Quyền con người</em>, số 47(8), tr. 35–45</td><td>3/3/2/2/5</td><td><strong>15</strong></td><td><span class="pill pill-gold">C</span></td><td>Cập nhật năm 2025 nhưng mới tiếp cận bản tóm tắt và trang tạp chí thiếu thông tin đơn vị công tác tác giả.</td></tr>
-                <tr><td>13</td><td><strong>Nguyễn Dương Hùng (~2022)</strong> — Vai trò Nhà nước trong phòng chống quấy rối tình dục</td><td>3/2/2/2/3</td><td><strong>12</strong></td><td><span class="pill pill-gold">C</span></td><td>Có dẫn số liệu VBCWE và Bộ LĐTBXH nhưng thiếu tên tạp chí, thiếu tóm tắt và phương pháp.</td></tr>
-                <tr><td>14</td><td><strong>ILO (2016)</strong> — Trang thông báo hội thảo rà soát khoảng trống quấy rối tình dục (24/05/2016)</td><td>2/5/1/1/1</td><td><strong>10</strong></td><td><span class="pill pill-gold">C</span></td><td>Dựa trên Bộ luật Lao động 2012 đã hết hiệu lực, chỉ có giá trị xem bối cảnh lịch sử trước năm 2019.</td></tr>
+                <tr><td>1</td><td><strong>Bộ luật Lao động 2019 (Luật số 45/2019/QH14)</strong> — Quốc hội VN</td><td>5/4/5/5/4</td><td><strong>23</strong></td><td><span class="tag tag-ok">A</span></td><td>Căn cứ pháp lý sơ cấp chính về quấy rối tình dục (Điều 3(9), 118) và chống phân biệt đối xử; cần luôn đối chiếu văn bản hợp nhất mới nhất.</td></tr>
+                <tr><td>2</td><td><strong>Luật Bình đẳng giới 2006 (Luật số 73/2006/QH11)</strong> — Quốc hội VN</td><td>5/4/5/5/3</td><td><strong>22</strong></td><td><span class="tag tag-ok">A</span></td><td>Luật khung về bình đẳng giới nhưng đã ban hành hơn 20 năm; có điểm lệch thuật ngữ "giới" so với BLLĐ 2019.</td></tr>
+                <tr><td>3=</td><td><strong>ILO (2025), <em>Gender diagnostics in support of transforming employment frameworks in Viet Nam</em></strong> — ILO (07/03/2025)</td><td>4/5/3/3/5</td><td><strong>20</strong></td><td><span class="tag tag-accent">B</span></td><td>Rất cập nhật (2025), phân tích chênh lệch lương &amp; thăng tiến trong bối cảnh sửa Luật Việc làm; cần đọc kèm bản PDF gốc để xác minh sâu phương pháp.</td></tr>
+                <tr><td>3=</td><td><strong>Guney, Davies &amp; Lee (eds., 2022), <em>Towards Gender Equality in Law</em></strong> — Palgrave Macmillan (Open Access)</td><td>4/5/4/4/3</td><td><strong>20</strong></td><td><span class="tag tag-accent">B</span></td><td>Sách chuyên khảo NXB quốc tế uy tín, cung cấp khung lý thuyết so sánh pháp luật bình đẳng giới đa quốc gia.</td></tr>
+                <tr><td>5=</td><td><strong>ILO &amp; Navigos Search (2017), <em>Gender equality in recruitment and promotion practices in Viet Nam</em></strong> — ILO VN</td><td>3/5/5/3/2</td><td><strong>18</strong></td><td><span class="tag tag-accent">B</span></td><td>Phương pháp thực nghiệm mạnh (12.300 tin tuyển dụng, 350 nhà tuyển dụng, 150 ứng viên); số liệu 2015 đã cũ nhưng vẫn được giới nghiên cứu trích dẫn làm mốc so sánh.</td></tr>
+                <tr><td>5=</td><td><strong>Nguyen Thi Ngoc Uyen &amp; Le Nhat Bao (2021)</strong> — <em>VNUHCM Journal of Economics, Business and Law</em>, 5(SI2), tr. 50–58, DOI: 10.32508/stdjelm.v5iSI2.1078</td><td>4/4/4/3/3</td><td><strong>18</strong></td><td><span class="tag tag-accent">B</span></td><td>Tác giả uy tín (ĐH Luật TP.HCM &amp; SIU), có DOI chuẩn, chỉ ra rõ hạn chế mức phạt yếu và thiếu quy trình khiếu nại nội bộ.</td></tr>
+                <tr><td>7</td><td><strong>Lê Thị Hồng Liễu (2026)</strong> — <em>Tạp chí Dân chủ và Pháp luật</em>, số 1 (452), 05/2026</td><td>3/3/3/3/5</td><td><strong>17</strong></td><td><span class="tag tag-accent">B</span></td><td>Rất mới (2026), so sánh với pháp luật Australia và đề xuất thống nhất khái niệm "giới"; hạn chế là chưa tách riêng mục phương pháp.</td></tr>
+                <tr><td>8=</td><td><strong>Nguyễn Thị Ngọc Uyển (2025)</strong> — <em>Tạp chí Khoa học Kiểm sát</em>, số 02/2025</td><td>3/3/3/2/5</td><td><strong>16</strong></td><td><span class="tag tag-accent">B</span></td><td>Đối chiếu tốt với CEDAW và Công ước ILO 190; tuy nhiên số lượng tài liệu tham khảo còn ít (13 nguồn).</td></tr>
+                <tr><td>8=</td><td><strong>Le Bao Ngoc Pham</strong>, <em>Workplace Sexual Harassment in Vietnam: A Review of Current Legislation</em> — Tạp chí ĐH Kebangsaan Malaysia</td><td>3/3/4/3/3</td><td><strong>16</strong></td><td><span class="tag tag-accent">B</span></td><td>Nêu rõ phương pháp pháp lý học thuyết kết hợp xã hội – văn hóa; hạn chế là thiếu thông tin năm xuất bản đầy đủ trên trang lưu trữ.</td></tr>
+                <tr><td>8=</td><td><strong>Trịnh Thục Hiền (chủ biên)</strong>, <em>Hướng đến bản án nữ quyền Việt Nam</em> — NXB ĐHQG TP.HCM</td><td>4/3/4/3/2</td><td><strong>16</strong></td><td><span class="tag tag-accent">B</span></td><td>Sách song ngữ phân tích 6 bản án thực tiễn; chỉ có 1 vụ lao động và chưa có vụ quấy rối nên liên quan gián tiếp.</td></tr>
+                <tr><td>11=</td><td><strong>Phạm Vân Anh (2023)</strong> — <em>Tạp chí Quản lý nhà nước</em> (25/12/2023)</td><td>3/3/2/3/4</td><td><strong>15</strong></td><td><span class="tag">C</span></td><td>Bàn về lao động nữ trong chuyển đổi số có dẫn CEDAW &amp; ILO, nhưng không trình bày mục phương pháp nghiên cứu.</td></tr>
+                <tr><td>11=</td><td><strong>Phạm Tuấn Anh (2025)</strong> — <em>Tạp chí Pháp luật về Quyền con người</em>, số 47(8), tr. 35–45</td><td>3/3/2/2/5</td><td><strong>15</strong></td><td><span class="tag">C</span></td><td>Cập nhật năm 2025 nhưng mới tiếp cận bản tóm tắt và trang tạp chí thiếu thông tin đơn vị công tác tác giả.</td></tr>
+                <tr><td>13</td><td><strong>Nguyễn Dương Hùng (~2022)</strong> — Vai trò Nhà nước trong phòng chống quấy rối tình dục</td><td>3/2/2/2/3</td><td><strong>12</strong></td><td><span class="tag">C</span></td><td>Có dẫn số liệu VBCWE và Bộ LĐTBXH nhưng thiếu tên tạp chí, thiếu tóm tắt và phương pháp.</td></tr>
+                <tr><td>14</td><td><strong>ILO (2016)</strong> — Trang thông báo hội thảo rà soát khoảng trống quấy rối tình dục (24/05/2016)</td><td>2/5/1/1/1</td><td><strong>10</strong></td><td><span class="tag">C</span></td><td>Dựa trên Bộ luật Lao động 2012 đã hết hiệu lực, chỉ có giá trị xem bối cảnh lịch sử trước năm 2019.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section id="phan-tich" class="content-block">
-          <h2 class="serif">5. Phân tích chiến lược tìm kiếm &amp; Danh mục Tài liệu Tham khảo (Chuẩn Harvard)</h2>
+          <h2 >5. Phân tích chiến lược tìm kiếm &amp; Danh mục Tài liệu Tham khảo (Chuẩn Harvard)</h2>
           <p>Phân bố điểm số của 14 tài liệu (<strong>2 nguồn Nhóm A, 8 nguồn Nhóm B, 4 nguồn Nhóm C</strong>) cho thấy ba nguyên tắc cốt lõi khi khai thác thông tin luật học: <strong>(1) Phân tầng nguồn sơ cấp vs thứ cấp</strong> (dùng BLLĐ 2019 và Luật BĐG 2006 làm trục pháp lý, dùng bài báo 2021–2026 và báo cáo ILO 2025 để phân tích khoảng trống thi hành); <strong>(2) Không đánh đồng uy tín tổ chức với tính cập nhật</strong> (cùng là ILO nhưng báo cáo 2025 đạt 20/25đ trong khi trang sự kiện 2016 dựa trên BLLĐ 2012 chỉ đạt 10/25đ); và <strong>(3) Kết nối trực tiếp sang các bài sau</strong> — bộ tài liệu này là nguồn chuẩn xác để mình thiết kế Prompt ở <a href="bai-3.html">Bài 3</a> và sáng tạo Poster Cẩm nang ở <a href="bai-5.html">Bài 5</a>.</p>
 
           <h3>Trích lược Danh mục Tài liệu Tham khảo (Định dạng Harvard)</h3>
@@ -163,19 +165,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="footer-brand">Digital Portfolio — Nguyễn Huy Dũng (MSSV: 25063069)</div>
-        <div>K70 Luật Kinh doanh • Trường Đại học Luật, ĐHQGHN</div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Giới thiệu</a>
-        <a href="projects.html">Dự án (6 Bài)</a>
-        <a href="reflection.html">Tổng kết</a>
-        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
-      </div>
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand">Nguyễn Huy Dũng · MSSV 25063069</div>
+      <div>K70 Luật Kinh doanh · Trường Đại học Luật, ĐHQGHN</div>
     </div>
-  </footer>
+    <nav class="footer-links" aria-label="Liên kết chân trang">
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html">Dự án</a>
+      <a href="reflection.html">Tổng kết</a>
+      <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
+    </nav>
+  </div>
+</footer>
 
   <script src="assets/js/main.js"></script>
 </body>

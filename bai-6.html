@@ -7,41 +7,43 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="read-progress"></div>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+<div class="read-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">HD</span>
-        <span class="brand-text">
-          <span class="brand-name">Nguyễn Huy Dũng</span>
-          <span class="brand-sub">Digital Portfolio • MSSV: 25063069</span>
-        </span>
-      </a>
-      <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="index.html">Giới thiệu</a>
-        <a href="projects.html" class="active">Dự án (6 Bài)</a>
-        <a href="reflection.html">Tổng kết</a>
-        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Tải bản PDF</a>
-      </nav>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">HD</span>
+      <span class="brand-text">
+        <span class="brand-name">Nguyễn Huy Dũng</span>
+        <span class="brand-sub">MSSV 25063069 · VNU-UL</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html" class="active">Dự án</a>
+      <a href="reflection.html">Tổng kết</a>
+      <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" class="nav-cta" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Tải bản PDF</a>
+    </nav>
+  </div>
+</header>
 
   <section class="page-banner">
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 6</span></div>
+      <div class="dossier-index"><span class="sig">§ 06</span><span class="dossier-rule" aria-hidden="true"></span><span>Bài tập thành phần 6 / 6</span></div>
       <h1>Bài 6 — Sử dụng AI có Trách nhiệm trong Học tập &amp; Nghiên cứu</h1>
       <p><strong>Bài tập 4 của mục 6.4 (Chương 6: An toàn và liêm chính học thuật trong môi trường số)</strong> — Nghiên cứu <em>Thông tư 49/2026/TT-BGDĐT</em> &amp; đối chiếu Quy định AI tạo sinh Trường ĐH Y Hà Nội (2026), thực hành tổng hợp 4 nghiên cứu thực nghiệm về tác động AI đến học tập, phân tích đạo đức và xây dựng Bộ 7 nguyên tắc cá nhân cùng Infographic Đèn giao thông.</p>
       <div class="banner-meta">
-        <span class="bmeta-pill">Thông tư 49/2026/TT-BGDĐT</span>
-        <span class="bmeta-pill">4 Nghiên cứu thực nghiệm (2025–2026)</span>
-        <span class="bmeta-pill">7 Nguyên tắc &amp; Infographic gốc</span>
+        <span>Thông tư 49/2026/TT-BGDĐT</span>
+        <span>4 Nghiên cứu thực nghiệm (2025–2026)</span>
+        <span>7 Nguyên tắc &amp; Infographic gốc</span>
       </div>
     </div>
   </section>
 
-  <main class="article-wrap">
+  <main id="main-content" class="article-wrap">
     <div class="container article-grid">
       <aside class="toc-box" aria-label="Mục lục bài viết">
         <div class="toc-title">Nội dung Bài 6</div>
@@ -55,18 +57,18 @@
         <hr class="toc-divider">
         <div class="toc-title">Chuyển nhanh bài</div>
         <ul class="toc-list">
-          <li><a href="bai-1.html">○ Bài 1: Quản lý tệp</a></li>
-          <li><a href="bai-2.html">○ Bài 2: Tìm kiếm học thuật</a></li>
-          <li><a href="bai-3.html">○ Bài 3: Prompt Engineering</a></li>
-          <li><a href="bai-4.html">○ Bài 4: Hợp tác trực tuyến</a></li>
-          <li><a href="bai-5.html">○ Bài 5: Sáng tạo với AI</a></li>
-          <li><a href="bai-6.html" style="color:#1D4ED8;font-weight:800;">● Bài 6: AI có trách nhiệm</a></li>
+          <li><a href="bai-1.html">Bài 1: Quản lý tệp</a></li>
+          <li><a href="bai-2.html">Bài 2: Tìm kiếm học thuật</a></li>
+          <li><a href="bai-3.html">Bài 3: Prompt Engineering</a></li>
+          <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
+          <li><a href="bai-5.html">Bài 5: Sáng tạo với AI</a></li>
+          <li><a href="bai-6.html" class="is-current">§ Bài 6: AI có trách nhiệm</a></li>
         </ul>
       </aside>
 
       <article class="article-body">
         <section id="chinh-sach" class="content-block">
-          <h2 class="serif">1. Nghiên cứu chính sách AI &amp; Đề xuất cho Trường Đại học Luật (VNU-UL)</h2>
+          <h2 >1. Nghiên cứu chính sách AI &amp; Đề xuất cho Trường Đại học Luật (VNU-UL)</h2>
           <p>Trong báo cáo nộp ngày 13/12/2026 (<code>bao-cao-su-dung-ai-co-trach-nhiem-trong-hoc-tap-va-nghien-cuu.docx</code>), mình đã rà soát khung pháp lý và chính sách học thuật mới nhất năm 2026:</p>
           <ul>
             <li><strong>Khung quy định quốc gia — Thông tư 49/2026/TT-BGDĐT (hiệu lực 15/08/2026):</strong> Khẳng định AI chỉ là công cụ hỗ trợ, không thay thế trách nhiệm học thuật; nghiêm cấm dùng AI để gian lận, đạo văn, làm giả dữ liệu, nhờ làm thay hoặc không công bố việc sử dụng AI khi được yêu cầu.</li>
@@ -79,7 +81,7 @@
         </section>
 
         <section id="thuc-nghiem" class="content-block">
-          <h2 class="serif">2. Thực hành tổng hợp tài liệu với AI &amp; đối chiếu kiểm chứng số liệu gốc</h2>
+          <h2 >2. Thực hành tổng hợp tài liệu với AI &amp; đối chiếu kiểm chứng số liệu gốc</h2>
           <p>Mình thực hiện nhiệm vụ tổng hợp <strong>4 nghiên cứu thực nghiệm quốc tế (2025–2026)</strong> về tác động của AI tạo sinh đến việc học với sự hỗ trợ của mô hình Claude (2 vòng prompt), sau đó <strong>tự đối chiếu từng số liệu với bản công bố gốc</strong> để sửa lỗi diễn đạt của AI:</p>
           <div class="table-wrap">
             <table class="data-table">
@@ -95,7 +97,7 @@
         </section>
 
         <section id="dao-duc" class="content-block">
-          <h2 class="serif">3. Phân tích 3 nhóm vấn đề đạo đức &amp; Giải pháp giải quyết thách thức</h2>
+          <h2 >3. Phân tích 3 nhóm vấn đề đạo đức &amp; Giải pháp giải quyết thách thức</h2>
           <ul>
             <li><strong>Ranh giới giữa hỗ trợ hợp lý và gian lận học thuật:</strong> Vùng xám khó nhất là nhờ AI lập dàn ý và gợi ý lập luận. Mình đề xuất <strong>"Phép thử năng lực cốt lõi"</strong>: <em>Nếu không có AI bên cạnh, người học có tự giải thích và bảo vệ được từng luận điểm trong bài hay không?</em> Nếu không, việc dùng AI đã vượt ranh giới gian lận.</li>
             <li><strong>Quyền sở hữu trí tuệ và phân biệt Khai báo vs Trích dẫn (COPE, 2023):</strong> AI không phải tác giả vì không thể chịu trách nhiệm học thuật. <em>Khai báo</em> cho biết AI đã hỗ trợ khâu nào; còn <em>Trích dẫn</em> bắt buộc trỏ về văn bản luật hoặc bài báo gốc đã tự mở kiểm chứng.</li>
@@ -104,7 +106,7 @@
         </section>
 
         <section id="nguyen-tac" class="content-block">
-          <h2 class="serif">4. Bộ 7 Nguyên tắc cá nhân sử dụng AI có trách nhiệm</h2>
+          <h2 >4. Bộ 7 Nguyên tắc cá nhân sử dụng AI có trách nhiệm</h2>
           <ol>
             <li><strong>Kiểm tra quy định trước:</strong> Đọc kỹ đề bài, đề cương học phần và hỏi giảng viên nếu phạm vi được phép dùng AI chưa rõ ràng.</li>
             <li><strong>Nghĩ trước, hỏi AI sau:</strong> Tự phác thảo quan điểm, cấu trúc và dàn ý trong ít nhất <strong>20 phút</strong> trước khi mở công cụ AI để bảo vệ tư duy độc lập.</li>
@@ -117,15 +119,15 @@
         </section>
 
         <section id="infographic" class="content-block">
-          <h2 class="serif">5. Infographic "Sử dụng AI có trách nhiệm trong học thuật" (Sản phẩm gốc Bài 6)</h2>
+          <h2 >5. Infographic "Sử dụng AI có trách nhiệm trong học thuật" (Sản phẩm gốc Bài 6)</h2>
           <figure class="evidence-figure">
             <img src="assets/images/bai6-real-infographic.png" alt="Infographic Đèn giao thông Xanh Vàng Đỏ và Bộ 7 nguyên tắc sử dụng AI có trách nhiệm">
             <figcaption class="evidence-caption">
               <span><strong>Hình 6.1 (Infographic gốc từ Bài 6):</strong> Hệ thống phân loại Đèn giao thông (Xanh: Thường nên / Vàng: Hỏi &amp; Khai báo / Đỏ: Không làm), Bộ 7 nguyên tắc cá nhân, Quy trình 4 bước và Phép thử năng lực.</span>
-              <span class="zoom-hint">🔍 Bấm ảnh để phóng to</span>
+              <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Phóng to ảnh</span>
             </figcaption>
           </figure>
-          <div class="callout green">
+          <div class="callout ok">
             <strong>Khai báo minh bạch cho Digital Portfolio:</strong> Trong quá trình biên soạn các bài tập thành phần và hoàn thiện website Portfolio này, các công cụ AI (Claude, ChatGPT, Gemini) được sử dụng có kiểm soát để thử nghiệm đối chiếu Prompt (Bài 3), gợi ý ý tưởng/bố cục sáng tạo (Bài 5), hỗ trợ kiểm tra lỗi trình bày web/PDF; mọi văn bản luật (BLLĐ 2019, Luật BĐG 2006, Thông tư 49/2026/TT-BGDĐT), 14 nguồn nghiên cứu Bài 2, 4 nghiên cứu thực nghiệm Bài 6 và sản phẩm cuối cùng đều được sinh viên <strong>Nguyễn Huy Dũng (25063069)</strong> rà soát và chịu trách nhiệm học thuật hoàn toàn.
           </div>
         </section>
@@ -145,19 +147,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="footer-brand">Digital Portfolio — Nguyễn Huy Dũng (MSSV: 25063069)</div>
-        <div>K70 Luật Kinh doanh • Trường Đại học Luật, ĐHQGHN</div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Giới thiệu</a>
-        <a href="projects.html">Dự án (6 Bài)</a>
-        <a href="reflection.html">Tổng kết</a>
-        <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
-      </div>
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand">Nguyễn Huy Dũng · MSSV 25063069</div>
+      <div>K70 Luật Kinh doanh · Trường Đại học Luật, ĐHQGHN</div>
     </div>
-  </footer>
+    <nav class="footer-links" aria-label="Liên kết chân trang">
+      <a href="index.html">Giới thiệu</a>
+      <a href="projects.html">Dự án</a>
+      <a href="reflection.html">Tổng kết</a>
+      <a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF</a>
+    </nav>
+  </div>
+</footer>
 
   <script src="assets/js/main.js"></script>
 </body>
