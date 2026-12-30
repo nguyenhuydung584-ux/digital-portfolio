@@ -562,4 +562,22 @@
       });
     });
   }
+
+  // 13. Heron CTA 1-Click Copy LMS Portfolio URL
+  document.querySelectorAll('[data-copy-url]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-copy-url') || window.location.href;
+      const label = btn.querySelector('[data-copy-label]') || btn;
+      const oldText = label.textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Đã sao chép link LMS';
+        btn.setAttribute('aria-live', 'polite');
+        setTimeout(() => { label.textContent = oldText; }, 2200);
+      } catch (_) {
+        label.textContent = 'Không thể sao chép';
+        setTimeout(() => { label.textContent = oldText; }, 2200);
+      }
+    });
+  });
 })();

@@ -1031,23 +1031,193 @@ table.data-table {
 .data-table tr:last-child td { border-bottom: none; }
 .data-table td strong { color: var(--ink); font-weight: 600; }
 
-/* Quiet Closing Strip (replaces dark gradient CTA) */
-.closing-strip {
+/* ==========================================================================
+   Heron Drafting-Grid Closing CTA & 3-Sheet Fanned A4 PDF Preview (cta.gallery)
+   ========================================================================== */
+.heron-cta {
+  position: relative;
   background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--r-panel);
-  padding: var(--s-8);
+  padding: var(--s-10) var(--s-8);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.heron-coords {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  padding-bottom: var(--s-4);
+  margin-bottom: var(--s-6);
+  border-bottom: 1px dashed var(--hairline-strong);
+}
+.heron-coords .coord-accent { color: var(--accent); font-weight: 500; }
+.heron-coords .coord-seal { color: var(--seal); font-weight: 500; }
+.heron-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+  gap: var(--s-10);
+  align-items: center;
+}
+.heron-copy h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  line-height: 1.18;
+  margin-bottom: var(--s-3);
+  max-width: 24ch;
+}
+.heron-copy p {
+  color: var(--ink-secondary);
+  font-size: 15.5px;
+  margin: 0 0 var(--s-5);
+  max-width: 52ch;
+}
+.heron-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: var(--s-6);
+}
+.heron-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.heron-trust .ok-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ok);
+  display: inline-block;
+}
+.heron-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-6);
+  gap: var(--s-3);
 }
-.closing-strip h2 { margin-bottom: var(--s-2); }
-.closing-strip p { margin: 0; color: var(--ink-secondary); max-width: 56ch; }
-.closing-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.heron-foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--s-4);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.heron-foot-link:hover { color: var(--accent); }
 
-/* Prev / Next Navigation */
+/* Interactive 3-Sheet Fanned A4 PDF Stack */
+.sheet-stage {
+  position: relative;
+  min-height: 276px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-3);
+}
+.pdf-sheet {
+  position: absolute;
+  width: 196px;
+  height: 256px;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 10px 24px rgba(28, 25, 23, 0.09);
+  transition: transform 340ms var(--ease), box-shadow 340ms var(--ease), border-color 220ms var(--ease);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pdf-sheet.sheet-3 {
+  background-color: var(--raised);
+  transform: translate(34px, 8px) rotate(7deg);
+  z-index: 1;
+}
+.pdf-sheet.sheet-2 {
+  background-color: var(--bg);
+  transform: translate(-30px, 6px) rotate(-5deg);
+  z-index: 2;
+}
+.pdf-sheet.sheet-1 {
+  background-color: var(--surface);
+  border-color: var(--accent);
+  transform: translate(0, 0) rotate(0deg);
+  z-index: 3;
+  box-shadow: 0 16px 34px rgba(28, 25, 23, 0.14);
+}
+.sheet-stage:hover .pdf-sheet.sheet-3 { transform: translate(52px, 10px) rotate(11deg); }
+.sheet-stage:hover .pdf-sheet.sheet-2 { transform: translate(-48px, 8px) rotate(-8deg); }
+.sheet-stage:hover .pdf-sheet.sheet-1 { transform: translateY(-4px); box-shadow: 0 22px 42px rgba(28, 25, 23, 0.18); }
+
+.sheet-mini-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 6px;
+}
+.sheet-mini-top strong { color: var(--accent); }
+.sheet-mini-center {
+  text-align: center;
+  padding: 6px 0;
+}
+.sheet-mini-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  margin: 0 auto 8px;
+  border: 1.5px solid var(--accent);
+}
+.sheet-mini-title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.sheet-mini-sub {
+  font-size: 10px;
+  color: var(--ink-secondary);
+}
+.sheet-mini-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sheet-mini-lines span {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--hairline-strong);
+}
+.sheet-mini-foot {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--seal);
+  border-top: 1px solid var(--hairline);
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Prev / Next Navigation (Coordinate-styled editorial pager) */
 .pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1055,8 +1225,12 @@ table.data-table {
   margin-top: var(--s-8);
 }
 .pager-card {
+  position: relative;
   background-color: var(--surface);
-  border: 1px solid var(--hairline);
+  background-image: linear-gradient(to right, rgba(28, 25, 23, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(28, 25, 23, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--r-card);
   padding: var(--s-4) var(--s-5);
   transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
@@ -1067,12 +1241,14 @@ table.data-table {
 }
 .pager-dir {
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-muted);
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 500;
 }
 .pager-title {
-  font-size: 15px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
   color: var(--ink);
   margin-top: var(--s-1);
 }
@@ -1495,6 +1671,7 @@ body.has-dock .site-footer { padding-bottom: 92px; }
 
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
+  .heron-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
   .museum-grid { grid-template-columns: minmax(0, 1fr); }
   .timeline-track-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-grid, .grid-asymmetric { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
@@ -1503,6 +1680,10 @@ body.has-dock .site-footer { padding-bottom: 92px; }
   .toc-box { position: static; }
 }
 @media (max-width: 680px) {
+  .heron-cta { padding: var(--s-6) var(--s-5); }
+  .heron-actions .btn { width: 100%; }
+  .sheet-stage { min-height: 244px; }
+  .pdf-sheet { width: 172px; height: 224px; }
   .museum-stage-wrap { padding: var(--s-4); }
   .stage-viewport { min-height: 340px; }
   .dossier-3d { width: 88%; }
