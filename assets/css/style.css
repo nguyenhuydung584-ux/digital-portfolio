@@ -296,8 +296,134 @@ em, i { font-style: normal; color: var(--ink); font-weight: 500; }
 
 /* Hero — Calm Editorial Asymmetric Split on Warm Paper */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: var(--s-16) 0 var(--s-12);
   border-bottom: 1px solid var(--hairline);
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+.rb-dotgrid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 75%, transparent 100%);
+}
+
+/* SplitText word entrance — stays legible from first paint */
+@keyframes rbWordRise {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rb-word {
+  display: inline-block;
+  animation: rbWordRise 360ms var(--ease) both;
+}
+
+/* FadeContent scroll entrance */
+[data-rb-fade] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 440ms var(--ease), transform 440ms var(--ease);
+}
+[data-rb-fade].is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SpotlightCard subtle pointer-tracked surface sheen */
+.project-card {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-o: 0;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-o);
+  background: radial-gradient(360px circle at var(--spot-x) var(--spot-y), rgba(30, 58, 95, 0.08), transparent 65%);
+  transition: opacity 220ms var(--ease);
+  z-index: 1;
+}
+.project-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* FocusLens optical magnifier on coursework exhibits */
+.figure-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+.figure-stage.lens-active {
+  cursor: crosshair;
+  touch-action: none;
+}
+.rb-lens {
+  position: absolute;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.22);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-color: var(--surface);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+  z-index: 10;
+}
+.rb-lens.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.figure-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+.lens-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-tag);
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.lens-toggle:hover {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+.lens-toggle[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .hero-grid {
   display: grid;
@@ -1063,9 +1189,14 @@ table.data-table {
   .nav-cta { margin-left: 0; margin-top: var(--s-2); }
 }
 
-/* Reduced Motion Respect (WCAG / ui-ux-pro-max Priority 7) */
+/* Reduced Motion Respect (WCAG / ui-ux-pro-max Priority 7 / React Bits) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .rb-word, [data-rb-fade] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .rb-dotgrid { opacity: 0.45; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
