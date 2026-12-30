@@ -50,8 +50,19 @@
 
   <main id="main-content" class="section">
     <div class="container">
+      <div class="filter-bar" role="region" aria-label="Bộ lọc nhóm kỹ năng">
+        <div class="filter-group">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Tất cả (6)</button>
+          <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Dữ liệu &amp; Tìm kiếm</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Prompt</button>
+          <button type="button" class="filter-btn" data-filter="collab" aria-pressed="false">Hợp tác nhóm</button>
+          <button type="button" class="filter-btn" data-filter="ethics" aria-pressed="false">Đạo đức AI</button>
+        </div>
+        <span class="filter-count" data-filter-count>Hiển thị 6 / 6 hồ sơ</span>
+      </div>
+
       <div class="grid-2" style="margin-bottom:48px;">
-        <a class="project-card" href="bai-1.html" data-rb-fade data-rb-stagger="0">
+        <a class="project-card" href="bai-1.html" data-category="data" data-rb-fade data-rb-stagger="0">
           <div class="project-thumb"><img src="assets/images/bai1-folders.png" alt="Bài 1: Quản lý tệp tin và thư mục"></div>
           <div class="project-body">
             <div class="project-top"><span class="sig">§ 01</span><span>Mục 1.4 · Máy tính &amp; thiết bị ngoại vi</span></div>
@@ -61,7 +72,7 @@
           </div>
         </a>
 
-        <a class="project-card" href="bai-2.html" data-rb-fade data-rb-stagger="1">
+        <a class="project-card" href="bai-2.html" data-category="data" data-rb-fade data-rb-stagger="1">
           <div class="project-thumb"><img src="assets/images/bai2-search.png" alt="Bài 2: Bình đẳng giới trong lao động ở Việt Nam"></div>
           <div class="project-body">
             <div class="project-top"><span class="sig">§ 02</span><span>Mục 2.4 · Khai thác dữ liệu &amp; thông tin</span></div>
@@ -71,7 +82,7 @@
           </div>
         </a>
 
-        <a class="project-card" href="bai-3.html" data-rb-fade data-rb-stagger="2">
+        <a class="project-card" href="bai-3.html" data-category="ai" data-rb-fade data-rb-stagger="2">
           <div class="project-thumb"><img src="assets/images/bai3-prompt.png" alt="Bài 3: Viết Prompt hiệu quả cho 3 tác vụ học tập"></div>
           <div class="project-body">
             <div class="project-top"><span class="sig">§ 03</span><span>Mục 3.4 · Tổng quan về Trí tuệ nhân tạo</span></div>
@@ -81,7 +92,7 @@
           </div>
         </a>
 
-        <a class="project-card" href="bai-4.html" data-rb-fade data-rb-stagger="3">
+        <a class="project-card" href="bai-4.html" data-category="collab" data-rb-fade data-rb-stagger="3">
           <div class="project-thumb"><img src="assets/images/bai4-kanban.png" alt="Bài 4: Hợp tác trực tuyến dự án nhóm 5 thành viên"></div>
           <div class="project-body">
             <div class="project-top"><span class="sig">§ 04</span><span>Mục 4.4 · Giao tiếp &amp; hợp tác số</span></div>
@@ -91,7 +102,7 @@
           </div>
         </a>
 
-        <a class="project-card" href="bai-5.html" data-rb-fade data-rb-stagger="4">
+        <a class="project-card" href="bai-5.html" data-category="ai" data-rb-fade data-rb-stagger="4">
           <div class="project-thumb"><img src="assets/images/bai5-poster.png" alt="Bài 5: Cẩm nang Bình đẳng giới và Môi trường làm việc an toàn"></div>
           <div class="project-body">
             <div class="project-top"><span class="sig">§ 05</span><span>Mục 5.4 · Sáng tạo nội dung số</span></div>
@@ -101,7 +112,7 @@
           </div>
         </a>
 
-        <a class="project-card" href="bai-6.html" data-rb-fade data-rb-stagger="5">
+        <a class="project-card" href="bai-6.html" data-category="ethics" data-rb-fade data-rb-stagger="5">
           <div class="project-thumb"><img src="assets/images/bai6-real-infographic.png" alt="Bài 6: Sử dụng AI có trách nhiệm và Infographic Đèn giao thông"></div>
           <div class="project-body">
             <div class="project-top"><span class="sig">§ 06</span><span>Mục 6.4 · An toàn &amp; liêm chính học thuật</span></div>
@@ -163,6 +174,25 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="content-block" style="margin-top:24px;">
+        <div class="dossier-index"><span class="sig">Phụ lục · Tuần 11</span><span class="dossier-rule" aria-hidden="true"></span><span>Bài 7D: AI trong lĩnh vực Kinh tế và Luật</span></div>
+        <h2>Quy trình tự động hóa CLB Pháp lý Sinh viên với Zapier (Mục 7D.4)</h2>
+        <div class="grid-asymmetric" style="margin-top:16px;align-items:center;">
+          <div>
+            <p>Ngoài 6 bài tập bắt buộc theo Rubric Portfolio, học phần còn có bài thực hành tự động hóa quy trình không cần lập trình (No-Code Automation): thiết lập Zap trên <strong>Zapier</strong> kết nối <strong>Google Forms (Trigger)</strong> → <strong>Gmail (Action)</strong> tự động gửi email chào mừng cá nhân hóa cho tân thành viên CLB Pháp lý Sinh viên VNU-UL, kèm 3 ý tưởng tự động hóa mở rộng (xếp lịch phỏng vấn, thông báo học liệu diễn án, cấp giấy chứng nhận tọa đàm).</p>
+            <div style="margin-top:16px;">
+              <a href="weekly_assignments/Bai7D_Muc7D.4_QuyTrinhTuDongHoa_Zapier_NguyenHuyDung_25063069.pdf" class="btn btn-primary" target="_blank" rel="noopener">Mở báo cáo Bài 7D (PDF · 3 trang) →</a>
+            </div>
+          </div>
+          <figure class="evidence-figure" style="margin:0;">
+            <img src="assets/images/bai7d-zapier.png" alt="Sơ đồ quy trình tự động hóa Zapier kết nối Google Forms và Gmail">
+            <figcaption class="evidence-caption">
+              <span><strong>Phụ lục 7D.1:</strong> Luồng Zapier Google Forms → Gmail đã kiểm thử thành công.</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
     </div>

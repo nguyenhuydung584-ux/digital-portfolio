@@ -334,4 +334,232 @@
     }, { rootMargin: '-20% 0px -65% 0px' });
     sections.forEach((s) => obs.observe(s));
   }
+
+  // 11. Vasari / Museum Tour — Interactive 3D Dossier Stage & 12-Week Timeline Scrubber
+  const stageWrap = document.querySelector('[data-museum-stage]');
+  if (stageWrap) {
+    const exhibits = [
+      {
+        code: '§ 01',
+        module: 'Mục 1.4 · Tuần 1–2 (05/10–18/10)',
+        title: 'Thao tác Windows & Kiến trúc thư mục PARA',
+        desc: '12 bước thực hành quản trị tệp tin thực tế trên ổ đĩa D: (ThucHanh_NguyenHuyDung) kết hợp hệ 6 phân hệ PARA, chuẩn đặt tên ISO 8601 và sao lưu 3-2-1.',
+        points: [
+          'Đính kèm ảnh chụp thật Bước 7 & Bước 12 từ bài đã chấm trên LMS',
+          'Cấu trúc 6 phân hệ PARA (00_Inbox đến 99_Archive) với 20 tệp mẫu',
+          'Phân biệt xóa tạm Recycle Bin với xóa vĩnh viễn Shift + Delete'
+        ],
+        href: 'bai-1.html',
+        pdf: null
+      },
+      {
+        code: '§ 02',
+        module: 'Mục 2.4 · Tuần 3 (19/10–25/10)',
+        title: '14 nguồn Bình đẳng giới trong lao động ở Việt Nam',
+        desc: 'Phối hợp 6 toán tử tìm kiếm nâng cao thu thập 14 nguồn thật (7 bài báo khoa học, 3 báo cáo ILO, 2 sách chuyên khảo, 2 văn bản luật) chấm thang T/X/P/C/U.',
+        points: [
+          '2 nguồn Nhóm A (BLLĐ 2019: 23/25đ; Luật BĐG 2006: 22/25đ)',
+          '8 nguồn Nhóm B (ILO 2025, Palgrave 2022, VNUHCM JEBL có DOI)',
+          'Danh mục tài liệu tham khảo định dạng chuẩn Harvard'
+        ],
+        href: 'bai-2.html',
+        pdf: null
+      },
+      {
+        code: '§ 03',
+        module: 'Mục 3.4 · Tuần 4–5 (26/10–08/11)',
+        title: 'Viết Prompt hiệu quả cho 3 tác vụ học tập (9 thử nghiệm)',
+        desc: 'Thiết kế 3 cấp độ Prompt (Cơ bản → Cải tiến → Nâng cao) cho tóm tắt bài báo, phân tích tình huống hợp đồng IRAC và tạo đề ôn tập thang Bloom.',
+        points: [
+          'Chất lượng đầu ra tăng từ 4.0–4.5/10 lên 9.5–9.7/10 ở bản Nâng cao',
+          'Áp dụng Role Prompting, Chain-of-Thought, Few-shot và chống ảo giác',
+          'Giải thích cơ chế Next-Token Prediction và Self-Attention của LLM'
+        ],
+        href: 'bai-3.html',
+        pdf: 'weekly_assignments/Bai3_Muc3.4_VietPromptHieuQua_NguyenHuyDung_25063069.pdf'
+      },
+      {
+        code: '§ 04',
+        module: 'Mục 4.4 · Tuần 6 (09/11–15/11)',
+        title: 'Hợp tác trực tuyến trong dự án nhóm 5 thành viên',
+        desc: 'Nhật ký 1 tuần làm việc dưới tài khoản Huy Dũng Nguyễn vận hành đồng bộ 4 nhóm công cụ: Trello Kanban, Google Docs, Google Drive và Google Meet/Discord.',
+        points: [
+          'Quản lý 3 thẻ nhiệm vụ Phần 2 trên Trello với checklist & deadline',
+          'Đóng góp ~1.250 từ qua 9 lượt Version History & Suggesting Mode',
+          'Họp chốt 5/5 thành viên trên Google Meet lúc 22:12 ngày 12/11/2026'
+        ],
+        href: 'bai-4.html',
+        pdf: null
+      },
+      {
+        code: '§ 05',
+        module: 'Mục 5.4 · Tuần 7–8 (16/11–29/11)',
+        title: 'Sáng tạo Cẩm nang Bình đẳng giới với 3 công cụ AI',
+        desc: 'Chuyển hóa 14 nguồn pháp lý Bài 2 thành chiến dịch truyền thông BLLĐ 2019 phối hợp ChatGPT/Gemini, DALL-E 3 và Canva AI qua 3 phiên bản v1 → v2 → FINAL.',
+        points: [
+          'Sản phẩm Poster 2K, bài viết truyền thông & bảng tiến trình 3 phiên bản',
+          'Đóng góp kiểm chứng điều luật & biên tập cá nhân chiếm trên 55%',
+          'So sánh ưu – nhược điểm thực tế của 3 công cụ AI tạo sinh'
+        ],
+        href: 'bai-5.html',
+        pdf: 'weekly_assignments/Bai5_Muc5.4_SangTaoNoiDungVoiAI_NguyenHuyDung_25063069.pdf'
+      },
+      {
+        code: '§ 06',
+        module: 'Mục 6.4 · Tuần 9–10 (30/11–13/12)',
+        title: 'Sử dụng AI có trách nhiệm & Bộ 7 nguyên tắc cá nhân',
+        desc: 'Nghiên cứu Thông tư 49/2026/TT-BGDĐT, đối chiếu Quy định ĐH Y Hà Nội (2026), kiểm chứng gốc 4 nghiên cứu thực nghiệm và trưng bày Infographic Đèn giao thông.',
+        points: [
+          'Đối chiếu gốc 4 nghiên cứu 2025–2026 (Bastani, Kestin, Fan, Shen)',
+          'Quy tắc 20 phút tự nghĩ trước khi mở AI & Phép thử tự giải thích',
+          'Trưng bày Infographic Đèn giao thông (Xanh–Vàng–Đỏ) gốc từ LMS'
+        ],
+        href: 'bai-6.html',
+        pdf: null
+      }
+    ];
+
+    const cards = Array.from(stageWrap.querySelectorAll('.dossier-3d'));
+    const ticks = Array.from(stageWrap.querySelectorAll('.timeline-tick'));
+    const counterEl = stageWrap.querySelector('.stage-counter');
+    const prevBtn = stageWrap.querySelector('[data-stage-prev]');
+    const nextBtn = stageWrap.querySelector('[data-stage-next]');
+    const deck = stageWrap.querySelector('.stage-deck');
+
+    const inspSig = stageWrap.querySelector('[data-insp-sig]');
+    const inspMod = stageWrap.querySelector('[data-insp-mod]');
+    const inspTitle = stageWrap.querySelector('[data-insp-title]');
+    const inspDesc = stageWrap.querySelector('[data-insp-desc]');
+    const inspPoints = stageWrap.querySelector('[data-insp-points]');
+    const inspLink = stageWrap.querySelector('[data-insp-link]');
+    const inspPdf = stageWrap.querySelector('[data-insp-pdf]');
+
+    let active = 0;
+
+    const render = () => {
+      const n = exhibits.length;
+      cards.forEach((card, idx) => {
+        let diff = idx - active;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+
+        const abs = Math.abs(diff);
+        const isCurrent = diff === 0;
+        card.classList.toggle('is-active', isCurrent);
+        card.setAttribute('aria-pressed', String(isCurrent));
+
+        if (prefersReduced) {
+          card.style.opacity = isCurrent ? '1' : '0';
+          card.style.pointerEvents = isCurrent ? 'auto' : 'none';
+          card.style.transform = 'none';
+          card.style.zIndex = isCurrent ? '5' : '1';
+        } else if (abs > 2) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          card.style.transform = `translateX(${diff > 0 ? 320 : -320}px) translateZ(-260px) scale(0.76)`;
+          card.style.zIndex = '1';
+        } else {
+          const tx = diff * 145;
+          const tz = -abs * 115;
+          const ry = diff * -18;
+          const sc = 1 - abs * 0.1;
+          card.style.opacity = abs === 0 ? '1' : abs === 1 ? '0.82' : '0.42';
+          card.style.pointerEvents = 'auto';
+          card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
+          card.style.zIndex = String(10 - abs * 2);
+        }
+      });
+
+      ticks.forEach((t, idx) => {
+        const on = idx === active;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+
+      const item = exhibits[active];
+      if (counterEl) counterEl.textContent = `0${active + 1} / 0${n}`;
+      if (inspSig) inspSig.textContent = item.code;
+      if (inspMod) inspMod.textContent = item.module;
+      if (inspTitle) inspTitle.textContent = item.title;
+      if (inspDesc) inspDesc.textContent = item.desc;
+      if (inspPoints) {
+        inspPoints.innerHTML = item.points
+          .map((p, i) => `<li><span class="pt-dot">0${i + 1}</span><span>${p}</span></li>`)
+          .join('');
+      }
+      if (inspLink) {
+        inspLink.href = item.href;
+        inspLink.textContent = `Đọc toàn văn ${item.code} →`;
+      }
+      if (inspPdf) {
+        if (item.pdf) {
+          inspPdf.href = item.pdf;
+          inspPdf.style.display = 'inline-flex';
+        } else {
+          inspPdf.style.display = 'none';
+        }
+      }
+    };
+
+    const go = (nextIdx) => {
+      const n = exhibits.length;
+      active = ((nextIdx % n) + n) % n;
+      render();
+    };
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        if (idx !== active) go(idx);
+      });
+    });
+    ticks.forEach((t, idx) => {
+      t.addEventListener('click', () => go(idx));
+    });
+    if (prevBtn) prevBtn.addEventListener('click', () => go(active - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => go(active + 1));
+
+    // Keyboard navigation when stage has focus
+    stageWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+    });
+
+    // Touch / pointer swipe on the 3D deck
+    if (deck) {
+      let startX = null;
+      deck.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+      deck.addEventListener('pointerup', (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) go(dx < 0 ? active + 1 : active - 1);
+      });
+    }
+
+    render();
+  }
+
+  // 12. Category Filter Toolbar on projects.html
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  const filterCards = document.querySelectorAll('[data-category]');
+  const filterCount = document.querySelector('[data-filter-count]');
+  if (filterBtns.length > 0 && filterCards.length > 0) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-filter');
+        filterBtns.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-pressed', String(isAct));
+        });
+        let shown = 0;
+        filterCards.forEach((card) => {
+          const match = cat === 'all' || card.getAttribute('data-category') === cat;
+          card.classList.toggle('is-hidden', !match);
+          if (match) shown += 1;
+        });
+        if (filterCount) filterCount.textContent = `Hiển thị ${shown} / ${filterCards.length} hồ sơ`;
+      });
+    });
+  }
 })();
