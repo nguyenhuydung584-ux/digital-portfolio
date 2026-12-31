@@ -10,11 +10,10 @@
 - **Signature:** Monospace legal section markers (`§ 01` – `§ 06`) paired with 1px horizontal archival rules.
 
 ## Tokens
-- **Surfaces (Warm Paper Ramp):** `--bg: #F7F4EE`, `--surface: #FDFBF7`, `--raised: #EFE9DF`, `--hairline: rgba(28, 25, 23, 0.11)`
-- **Text Roles (7:1+ primary contrast):** `--ink: #1C1917`, `--ink-secondary: #44403C`, `--ink-muted: #6B635B`
-- **Accent (Single authoritative primary):** `--accent: #1E3A5F` (Legal Navy, >10:1 on white/paper), `--accent-hover: #152C49`, `--seal: #9A6316` (archival ochre accent hairline/marker only)
-- **Semantic:** `--ok: #166534`, `--warn: #9A6316`, `--err: #B91C1C`
-- **Typography:** Display `Newsreader` (400–500), UI/Body `Be Vietnam Pro` (400–500, rare 600), Mono `JetBrains Mono` (`tabular-nums`). Sentence case everywhere; zero uppercase wide-tracked labels; zero 800–900 weights.
+- **Surfaces (Dual Polarity — Warm Paper default & Fontshare Foundry Charcoal `[data-theme="foundry"]`):**
+  - Warm Paper: `--bg: #F7F4EE`, `--surface: #FDFBF7`, `--raised: #EFE9DF`, `--hairline: rgba(28, 25, 23, 0.11)`, `--ink: #1C1917`, `--accent: #1E3A5F`
+  - Foundry Charcoal: `--bg: #111111`, `--surface: #171717`, `--raised: #1F1F1F`, `--hairline: rgba(247, 245, 223, 0.13)`, `--ink: #F7F5DF`, `--accent: #F7F5DF` (`--on-accent: #111111`)
+- **Typography (Fontshare CDN v2 — Verified Vietnamese Diacritics):** Display `Zodiak` (ITF Variable `100–900` + italic), UI/Body `Plus Jakarta Sans` (Tokotype Variable `200–800`), Mono `JetBrains Mono` (`400–500`, `tabular-nums`). Reading scale switcher (`15px / 16px / 18px`) persisted via `localStorage`. Sentence case everywhere; zero uppercase wide-tracked labels; zero 800–900 weights.
 - **Spacing Scale:** Strict 4px grid (`4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96`).
 - **Radii (Nested):** Controls `8px`, Cards `12px`, Panels `16px`.
 - **Icons:** Inline SVG line icons (`16px`, `stroke-width: 1.5`, `aria-hidden="true"`), zero emojis.

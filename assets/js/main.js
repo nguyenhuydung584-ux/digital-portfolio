@@ -1,6 +1,82 @@
-/* Digital Portfolio Interactive Scripts — Accessible + React Bits Motion Layer */
+/* Digital Portfolio Interactive Scripts — Accessible + React Bits Motion Layer + Fontshare Controls */
 (function () {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 0. Fontshare-Inspired Reading Controls (Font Size 15/16/18px + Warm Paper / Foundry Charcoal Toggle)
+  const rootEl = document.documentElement;
+  const scales = [
+    { id: 'default', label: '16px', title: 'Cỡ chữ chuẩn (16px) — Nhấn để tăng lên 18px' },
+    { id: 'large', label: '18px', title: 'Cỡ chữ lớn (18px) — Nhấn để thu gọn 15px' },
+    { id: 'compact', label: '15px', title: 'Cỡ chữ gọn (15px) — Nhấn để về chuẩn 16px' }
+  ];
+
+  const getSaved = (k) => {
+    try { return window.localStorage.getItem(k); } catch (_) { return null; }
+  };
+  const setSaved = (k, v) => {
+    try { window.localStorage.setItem(k, v); } catch (_) {}
+  };
+
+  const savedScale = getSaved('dp-font-scale');
+  const savedTheme = getSaved('dp-theme');
+  let scaleIdx = Math.max(0, scales.findIndex((s) => s.id === (savedScale || rootEl.getAttribute('data-font-scale') || 'default')));
+  let isFoundry = savedTheme ? savedTheme === 'foundry' : rootEl.getAttribute('data-theme') === 'foundry';
+
+  const applyReadingPrefs = (emitEvent) => {
+    const sc = scales[scaleIdx];
+    if (sc.id === 'default') rootEl.removeAttribute('data-font-scale');
+    else rootEl.setAttribute('data-font-scale', sc.id);
+
+    if (isFoundry) rootEl.setAttribute('data-theme', 'foundry');
+    else rootEl.removeAttribute('data-theme');
+
+    const sizeBtn = document.querySelector('[data-font-scale-btn]');
+    if (sizeBtn) {
+      sizeBtn.innerHTML = `Aa <span class="size-chip">${sc.label}</span>`;
+      sizeBtn.setAttribute('aria-label', sc.title);
+      sizeBtn.setAttribute('title', sc.title);
+      sizeBtn.classList.toggle('is-on', sc.id !== 'default');
+    }
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(isFoundry));
+      themeBtn.setAttribute('title', isFoundry ? 'Chuyển sang nền Giấy ấm' : 'Chuyển sang nền Than chì Fontshare (#111)');
+      themeBtn.classList.toggle('is-on', isFoundry);
+      themeBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><span>${isFoundry ? 'Giấy ấm' : 'Than chì'}</span>`;
+    }
+
+    if (emitEvent) {
+      window.dispatchEvent(new CustomEvent('dp-theme-change', { detail: { foundry: isFoundry } }));
+    }
+  };
+
+  const navContainer = document.querySelector('.nav-links');
+  if (navContainer && !navContainer.querySelector('.foundry-controls')) {
+    const group = document.createElement('div');
+    group.className = 'foundry-controls';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Tùy chỉnh hiển thị đọc hồ sơ');
+    group.innerHTML = `
+      <button type="button" class="foundry-btn" data-font-scale-btn>Aa <span class="size-chip">16px</span></button>
+      <button type="button" class="foundry-btn" data-theme-toggle aria-pressed="false"></button>
+    `;
+    const cta = navContainer.querySelector('.nav-cta');
+    if (cta) navContainer.insertBefore(group, cta);
+    else navContainer.appendChild(group);
+
+    group.querySelector('[data-font-scale-btn]').addEventListener('click', () => {
+      scaleIdx = (scaleIdx + 1) % scales.length;
+      setSaved('dp-font-scale', scales[scaleIdx].id);
+      applyReadingPrefs(false);
+    });
+    group.querySelector('[data-theme-toggle]').addEventListener('click', () => {
+      isFoundry = !isFoundry;
+      setSaved('dp-theme', isFoundry ? 'foundry' : 'paper');
+      applyReadingPrefs(true);
+    });
+  }
+  applyReadingPrefs(false);
 
   // 1. Reading progress indicator
   const bar = document.querySelector('.read-progress');
@@ -63,7 +139,10 @@
                 dy = (ry / dist) * push;
               }
             }
-            ctx.fillStyle = `rgba(30, 58, 95, ${alpha.toFixed(3)})`;
+            const isDark = document.documentElement.getAttribute('data-theme') === 'foundry';
+            ctx.fillStyle = isDark
+              ? `rgba(247, 245, 223, ${(alpha * 0.92).toFixed(3)})`
+              : `rgba(30, 58, 95, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(x + dx, y + dy, dotR, 0, Math.PI * 2);
             ctx.fill();
@@ -88,6 +167,7 @@
 
       resize();
       window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('dp-theme-change', scheduleDraw);
       if (!prefersReduced) {
         hero.addEventListener('pointermove', (e) => {
           const rect = hero.getBoundingClientRect();
@@ -580,4 +660,57 @@
       }
     });
   });
+
+  // 14. Fontshare-Inspired Interactive Colophon & Type Specimen Strip (reflection.html)
+  const colophon = document.querySelector('[data-colophon]');
+  if (colophon) {
+    const slider = colophon.querySelector('[data-specimen-slider]');
+    const readout = colophon.querySelector('[data-specimen-readout]');
+    const inputs = Array.from(colophon.querySelectorAll('.specimen-input'));
+    const presetBtns = Array.from(colophon.querySelectorAll('[data-specimen-preset]'));
+    const resetBtn = colophon.querySelector('[data-specimen-reset]');
+
+    const presets = {
+      law: 'Hồ sơ năng lực số Luật Kinh doanh — Nguyễn Huy Dũng (ĐHQGHN)',
+      tt49: 'Sử dụng AI minh bạch, trung thực học thuật theo Thông tư 49/2026/TT-BGDĐT.',
+      diacritics: 'Ă Â Đ Ê Ô Ơ Ư · ồ ố ổ ỗ ộ · ề ế ể ễ ệ · ừ ứ ử ữ ự · 0123456789'
+    };
+
+    const setSize = (px) => {
+      colophon.style.setProperty('--specimen-size', `${px}px`);
+      if (readout) readout.textContent = `${px}px`;
+      if (slider) slider.value = String(px);
+    };
+
+    const applyPreset = (key) => {
+      const txt = presets[key] || presets.law;
+      inputs.forEach((inp) => { inp.value = txt; });
+      presetBtns.forEach((b) => {
+        const on = b.getAttribute('data-specimen-preset') === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    };
+
+    if (slider) {
+      slider.addEventListener('input', () => setSize(slider.value));
+    }
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-specimen-preset')));
+    });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        setSize(28);
+        applyPreset('law');
+      });
+    }
+    inputs.forEach((inp) => {
+      inp.addEventListener('input', () => {
+        presetBtns.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+      });
+    });
+  }
 })();
