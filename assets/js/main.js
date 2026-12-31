@@ -70,10 +70,29 @@
       setSaved('dp-font-scale', scales[scaleIdx].id);
       applyReadingPrefs(false);
     });
-    group.querySelector('[data-theme-toggle]').addEventListener('click', () => {
-      isFoundry = !isFoundry;
-      setSaved('dp-theme', isFoundry ? 'foundry' : 'paper');
-      applyReadingPrefs(true);
+    group.querySelector('[data-theme-toggle]').addEventListener('click', (e) => {
+      const nextFoundry = !isFoundry;
+      const commit = () => {
+        isFoundry = nextFoundry;
+        setSaved('dp-theme', isFoundry ? 'foundry' : 'paper');
+        applyReadingPrefs(true);
+      };
+
+      if (!prefersReduced && typeof document.startViewTransition === 'function') {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        const vt = document.startViewTransition(commit);
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
+            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(() => {});
+      } else {
+        commit();
+      }
     });
   }
   applyReadingPrefs(false);
@@ -380,19 +399,39 @@
     });
   }
 
-  // 9. Copy-to-clipboard buttons
+  // 9. Copy-to-clipboard buttons (layout-locked + SVG checkmark morph + floating toast)
+  let toastEl = null;
+  let toastTimer = null;
+  const showToast = (msg) => {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'fps-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.innerHTML = `<svg class="icon icon-check-draw" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.classList.remove('is-visible'); }, 2200);
+  };
+
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const box = btn.closest('.code-box');
       const pre = box ? box.querySelector('pre') : null;
       if (!pre) return;
+      const lockedW = Math.ceil(btn.getBoundingClientRect().width);
+      btn.style.minWidth = `${lockedW}px`;
+      const oldHTML = btn.innerHTML;
       try {
         await navigator.clipboard.writeText(pre.innerText.trim());
-        const old = btn.textContent;
-        btn.textContent = 'Đã sao chép';
-        setTimeout(() => { btn.textContent = old; }, 1800);
+        btn.innerHTML = `<svg class="icon icon-check-draw" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Đã chép`;
+        showToast('Đã sao chép đoạn mã vào bộ nhớ tạm');
+        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 1800);
       } catch (_) {
         btn.textContent = 'Không thể sao chép';
+        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 1800);
       }
     });
   });
@@ -581,10 +620,23 @@
       }
     };
 
+    const inspectorEl = stageWrap.querySelector('.exhibit-inspector');
+    let swapTimer = null;
     const go = (nextIdx) => {
       const n = exhibits.length;
-      active = ((nextIdx % n) + n) % n;
-      render();
+      const next = ((nextIdx % n) + n) % n;
+      if (next === active) return;
+      active = next;
+      if (inspectorEl && !prefersReduced) {
+        inspectorEl.classList.add('is-swapping');
+        clearTimeout(swapTimer);
+        swapTimer = setTimeout(() => {
+          render();
+          inspectorEl.classList.remove('is-swapping');
+        }, 95);
+      } else {
+        render();
+      }
     };
 
     cards.forEach((card, idx) => {
@@ -619,7 +671,7 @@
     render();
   }
 
-  // 12. Category Filter Toolbar on projects.html
+  // 12. Category Filter Toolbar on projects.html (with staggered 60fps card reveal)
   const filterBtns = document.querySelectorAll('[data-filter]');
   const filterCards = document.querySelectorAll('[data-category]');
   const filterCount = document.querySelector('[data-filter-count]');
@@ -636,27 +688,38 @@
         filterCards.forEach((card) => {
           const match = cat === 'all' || card.getAttribute('data-category') === cat;
           card.classList.toggle('is-hidden', !match);
-          if (match) shown += 1;
+          if (match) {
+            if (!prefersReduced) {
+              card.classList.remove('card-enter');
+              card.style.animationDelay = `${Math.min(shown, 5) * 28}ms`;
+              void card.offsetWidth;
+              card.classList.add('card-enter');
+            }
+            shown += 1;
+          }
         });
         if (filterCount) filterCount.textContent = `Hiển thị ${shown} / ${filterCards.length} hồ sơ`;
       });
     });
   }
 
-  // 13. Heron CTA 1-Click Copy LMS Portfolio URL
+  // 13. Heron CTA 1-Click Copy LMS Portfolio URL (layout-locked + checkmark morph + toast)
   document.querySelectorAll('[data-copy-url]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const url = btn.getAttribute('data-copy-url') || window.location.href;
-      const label = btn.querySelector('[data-copy-label]') || btn;
-      const oldText = label.textContent;
+      const lockedW = Math.ceil(btn.getBoundingClientRect().width);
+      btn.style.minWidth = `${lockedW}px`;
+      const oldHTML = btn.innerHTML;
       try {
         await navigator.clipboard.writeText(url);
-        label.textContent = 'Đã sao chép link LMS';
+        btn.innerHTML = `<svg class="icon icon-check-draw" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Đã sao chép</span>`;
         btn.setAttribute('aria-live', 'polite');
-        setTimeout(() => { label.textContent = oldText; }, 2200);
+        showToast('Đã sao chép link nộp VNU LMS');
+        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 2200);
       } catch (_) {
+        const label = btn.querySelector('[data-copy-label]') || btn;
         label.textContent = 'Không thể sao chép';
-        setTimeout(() => { label.textContent = oldText; }, 2200);
+        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 2200);
       }
     });
   });
@@ -720,6 +783,179 @@
           b.setAttribute('aria-pressed', 'false');
         });
       });
+    });
+  }
+
+  // 15. Shared-Element Sliding Spring Pill (Filter Bar, Colophon Presets & Museum Dock)
+  const attachSlidePill = (containerSelector, itemSelector) => {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll(itemSelector));
+    if (items.length === 0) return;
+
+    container.classList.add('has-slide-pill');
+    const pill = document.createElement('span');
+    pill.className = 'slide-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    container.insertBefore(pill, container.firstChild);
+
+    const sync = (target) => {
+      const activeEl = target || container.querySelector(`${itemSelector}.is-active`);
+      if (!activeEl) {
+        pill.style.opacity = '0';
+        return;
+      }
+      pill.style.width = `${activeEl.offsetWidth}px`;
+      pill.style.height = `${activeEl.offsetHeight}px`;
+      pill.style.transform = `translate3d(${activeEl.offsetLeft}px, ${activeEl.offsetTop}px, 0)`;
+      pill.style.opacity = '1';
+    };
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => window.requestAnimationFrame(() => sync(item)));
+    });
+    window.addEventListener('resize', () => sync(), { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => sync());
+    }
+    window.requestAnimationFrame(() => sync());
+  };
+
+  attachSlidePill('.filter-group', '.filter-btn');
+  attachSlidePill('.specimen-presets', '.preset-pill');
+
+  // Smooth Hover Glide Pill inside .museum-dock
+  const dockEl = document.querySelector('.museum-dock');
+  if (dockEl && !prefersReduced) {
+    dockEl.classList.add('has-dock-glide');
+    const hoverPill = document.createElement('span');
+    hoverPill.className = 'dock-hover-pill';
+    hoverPill.setAttribute('aria-hidden', 'true');
+    dockEl.insertBefore(hoverPill, dockEl.firstChild);
+
+    const dockLinks = dockEl.querySelectorAll('a:not([aria-current="page"])');
+    dockLinks.forEach((link) => {
+      link.addEventListener('pointerenter', () => {
+        hoverPill.style.width = `${link.offsetWidth}px`;
+        hoverPill.style.height = `${link.offsetHeight}px`;
+        hoverPill.style.transform = `translate3d(${link.offsetLeft}px, 0, 0)`;
+        hoverPill.style.opacity = '1';
+      });
+    });
+    dockEl.addEventListener('pointerleave', () => {
+      hoverPill.style.opacity = '0';
+    });
+  }
+
+  // 16. Contextual Floating Reading Progress % HUD (integrated in .museum-dock on bai-1..6, floating pill elsewhere)
+  const ringCircumference = 2 * Math.PI * 8; // r=8 -> ~50.265
+  const createRingMarkup = () => `
+    <svg class="hud-ring" viewBox="0 0 20 20" aria-hidden="true">
+      <circle class="hud-ring-track" cx="10" cy="10" r="8"/>
+      <circle class="hud-ring-fill" cx="10" cy="10" r="8" stroke-dasharray="${ringCircumference.toFixed(2)}" stroke-dashoffset="${ringCircumference.toFixed(2)}"/>
+    </svg>
+    <span class="hud-pct">0%</span>
+  `;
+
+  let hudFill = null;
+  let hudPct = null;
+  let floatingHud = null;
+
+  if (dockEl) {
+    const sep = document.createElement('span');
+    sep.className = 'dock-sep';
+    sep.setAttribute('aria-hidden', 'true');
+    const dockProg = document.createElement('button');
+    dockProg.type = 'button';
+    dockProg.className = 'dock-progress';
+    dockProg.setAttribute('aria-label', 'Tiến độ đọc — Nhấn để cuộn về đầu trang');
+    dockProg.title = 'Tiến độ đọc — Nhấn để lên đầu trang';
+    dockProg.innerHTML = createRingMarkup();
+    dockEl.appendChild(sep);
+    dockEl.appendChild(dockProg);
+    hudFill = dockProg.querySelector('.hud-ring-fill');
+    hudPct = dockProg.querySelector('.hud-pct');
+    dockProg.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  } else {
+    floatingHud = document.createElement('button');
+    floatingHud.type = 'button';
+    floatingHud.className = 'reading-hud';
+    floatingHud.setAttribute('aria-label', 'Tiến độ đọc — Nhấn để cuộn về đầu trang');
+    floatingHud.title = 'Nhấn để lên đầu trang';
+    floatingHud.innerHTML = createRingMarkup();
+    document.body.appendChild(floatingHud);
+    hudFill = floatingHud.querySelector('.hud-ring-fill');
+    hudPct = floatingHud.querySelector('.hud-pct');
+    floatingHud.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  if (hudFill && hudPct) {
+    const updateHud = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop || document.body.scrollTop;
+      const max = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, scrolled / max)) : 0;
+      const pct = Math.round(ratio * 100);
+      hudFill.style.strokeDashoffset = (ringCircumference * (1 - ratio)).toFixed(2);
+      hudPct.textContent = `${pct}%`;
+      if (floatingHud) {
+        floatingHud.classList.toggle('is-visible', scrolled > 140);
+      }
+    };
+    window.addEventListener('scroll', updateHud, { passive: true });
+    window.addEventListener('resize', updateHud, { passive: true });
+    updateHud();
+  }
+
+  // 17. Subtle 60fps 3D Pointer Tilt on .project-card & .folio-card (desktop fine-pointer only)
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer && !prefersReduced) {
+    const tiltTargets = document.querySelectorAll('.project-card, .folio-card');
+    tiltTargets.forEach((card) => {
+      let rafId = null;
+      let targetRx = 0;
+      let targetRy = 0;
+      let curRx = 0;
+      let curRy = 0;
+      let activeTilt = false;
+
+      const animateTilt = () => {
+        curRx += (targetRx - curRx) * 0.18;
+        curRy += (targetRy - curRy) * 0.18;
+        card.style.transform = `perspective(920px) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+        if (activeTilt || Math.abs(targetRx - curRx) > 0.04 || Math.abs(targetRy - curRy) > 0.04) {
+          rafId = window.requestAnimationFrame(animateTilt);
+        } else {
+          rafId = null;
+          card.style.transform = '';
+          card.classList.remove('is-tilting');
+        }
+      };
+
+      card.addEventListener('pointerenter', () => {
+        activeTilt = true;
+        card.classList.add('is-tilting');
+      }, { passive: true });
+
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        targetRy = nx * 6.5;
+        targetRx = -ny * 6.5;
+        if (!rafId) rafId = window.requestAnimationFrame(animateTilt);
+      }, { passive: true });
+
+      card.addEventListener('pointerleave', () => {
+        activeTilt = false;
+        targetRx = 0;
+        targetRy = 0;
+        if (!rafId) rafId = window.requestAnimationFrame(animateTilt);
+      }, { passive: true });
     });
   }
 })();

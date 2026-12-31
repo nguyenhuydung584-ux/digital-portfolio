@@ -2061,6 +2061,239 @@ body.has-dock .footer-bottom { padding-bottom: var(--s-6); }
   .colophon-bar, .specimen-presets, .specimen-row { padding-left: var(--s-4); padding-right: var(--s-4); }
   .footer-top { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
   body.has-dock .site-footer { padding-bottom: 76px; }
+  .reading-hud { bottom: var(--s-4); right: var(--s-4); }
+}
+
+/* ==========================================================================
+   60fps.design — Motion-Forward Tactile Layer (GPU-Composited Only)
+   ========================================================================== */
+:root {
+  --spring: cubic-bezier(0.22, 1.16, 0.36, 1);
+}
+
+/* View Transitions API — Radial Curtain Polarity Switch (Bevel #2202) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+
+/* Tactile Press-Scale Detent (Airbnb #2076) */
+.btn:active,
+.foundry-btn:active,
+.filter-btn:active,
+.preset-pill:active,
+.timeline-tick:active,
+.museum-dock a:active,
+.stage-arrow-btn:active,
+.footer-top-btn:active,
+.lens-toggle:active,
+.copy-btn:active,
+.reading-hud:active,
+.dock-progress:active {
+  transform: scale(0.97);
+}
+
+/* Shared-Element Sliding Spring Indicator Pill (Aave #051 / Neuecast #1023) */
+.has-slide-pill {
+  position: relative;
+}
+.has-slide-pill > .slide-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: var(--r-control);
+  background-color: var(--accent);
+  opacity: 0;
+  will-change: transform, width;
+  transition: transform 320ms var(--spring), width 320ms var(--spring), height 320ms var(--spring), opacity 160ms var(--ease);
+}
+.specimen-presets.has-slide-pill > .slide-pill {
+  border-radius: var(--r-tag);
+}
+.has-slide-pill > button,
+.has-slide-pill > a {
+  position: relative;
+  z-index: 1;
+}
+.has-slide-pill > .filter-btn.is-active,
+.has-slide-pill > .preset-pill.is-active {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.has-slide-pill > .filter-btn.is-active:hover,
+.has-slide-pill > .preset-pill.is-active:hover {
+  background-color: transparent;
+  color: var(--on-accent);
+}
+.museum-dock.has-dock-glide > .dock-hover-pill {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: var(--r-tag);
+  background-color: var(--raised);
+  opacity: 0;
+  will-change: transform, width;
+  transition: transform 260ms var(--spring), width 260ms var(--spring), opacity 160ms var(--ease);
+}
+.museum-dock.has-dock-glide > a,
+.museum-dock.has-dock-glide > .dock-progress {
+  position: relative;
+  z-index: 1;
+}
+.museum-dock.has-dock-glide > a:hover:not([aria-current="page"]) {
+  background-color: transparent;
+}
+
+/* Checkmark Stroke-Draw Morph (CRED #0823 / Snippet #263) */
+@keyframes fpsCheckDraw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.icon-check-draw path,
+.icon-check-draw polyline {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: fpsCheckDraw 280ms var(--ease) forwards;
+}
+
+/* Quiet 60fps Floating Confirmation Toast */
+.fps-toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--s-6);
+  z-index: 1900;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 10px 16px;
+  border-radius: var(--r-control);
+  background-color: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.96);
+  transition: opacity 200ms var(--ease), transform 300ms var(--spring);
+}
+.fps-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+body.has-dock .fps-toast {
+  bottom: 76px;
+}
+
+/* Contextual Reading Progress % HUD */
+.reading-hud {
+  position: fixed;
+  right: var(--s-5);
+  bottom: var(--s-5);
+  z-index: 840;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background-color: var(--dock-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.94);
+  transition: opacity 220ms var(--ease), transform 300ms var(--spring), border-color var(--t-fast) var(--ease);
+}
+.reading-hud.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.reading-hud:hover {
+  border-color: var(--accent);
+}
+.hud-ring {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+.hud-ring-track {
+  fill: none;
+  stroke: var(--hairline-strong);
+  stroke-width: 2;
+}
+.hud-ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 90ms linear;
+}
+.dock-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--r-tag);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.dock-progress:hover {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+.dock-progress .hud-ring {
+  width: 17px;
+  height: 17px;
+}
+
+/* Exhibit Inspector Crossfade & Filter Card Stagger (Teki #102) */
+.exhibit-inspector > div:first-child {
+  transition: opacity 160ms var(--ease), transform 220ms var(--ease);
+}
+.exhibit-inspector.is-swapping > div:first-child {
+  opacity: 0.35;
+  transform: translateY(5px);
+}
+@keyframes fpsCardIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.project-card.card-enter {
+  animation: fpsCardIn 320ms var(--ease) both;
+}
+
+/* 3D Pointer Tilt Surface */
+.project-card.is-tilting,
+.folio-card.is-tilting {
+  will-change: transform;
+  transition: box-shadow 220ms var(--ease), border-color 220ms var(--ease);
 }
 
 /* Reduced Motion Respect (WCAG / ui-ux-pro-max Priority 7 / React Bits) */
@@ -2071,6 +2304,12 @@ body.has-dock .footer-bottom { padding-bottom: var(--s-6); }
     transform: none !important;
   }
   .rb-dotgrid { opacity: 0.45; }
+  .btn:active, .foundry-btn:active, .filter-btn:active, .preset-pill:active,
+  .timeline-tick:active, .museum-dock a:active, .stage-arrow-btn:active,
+  .footer-top-btn:active, .lens-toggle:active, .copy-btn:active,
+  .reading-hud:active, .dock-progress:active {
+    transform: none;
+  }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
