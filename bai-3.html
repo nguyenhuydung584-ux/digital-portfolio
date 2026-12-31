@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bài 3 (Mục 3.4): Viết Prompt Hiệu quả | Digital Portfolio</title>
-  <script>try{var t=localStorage.getItem("dp-theme");if(t==="foundry")document.documentElement.setAttribute("data-theme","foundry");var s=localStorage.getItem("dp-font-scale");if(s==="compact"||s==="large")document.documentElement.setAttribute("data-font-scale",s);}catch(e){}</script>
+  <meta name="description" content="Bài 3 (Mục 3.4): Thiết kế và đối chiếu 9 phiên bản Prompt Engineering (3 tác vụ × 3 cấp độ) cho học tập ngành Luật kèm phân tích cơ chế LLM.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="has-dock">
+<body>
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
 <div class="read-progress" aria-hidden="true"></div>
 
@@ -32,7 +36,7 @@
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Trang chủ</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 3</span></div>
+      <div class="breadcrumb"><a href="index.html">Giới thiệu</a> <span>/</span> <a href="projects.html">Dự án</a> <span>/</span> <span>Bài 3</span></div>
       <div class="dossier-index"><span class="sig">§ 03</span><span class="dossier-rule" aria-hidden="true"></span><span>Bài tập thành phần 3 / 6</span></div>
       <h1>Bài 3 — Viết Prompt Hiệu quả cho 3 Tác vụ Học tập (9 Phiên bản Thử nghiệm)</h1>
       <p><strong>Bài tập 2 của mục 3.4 (Chương 3: Tổng quan về Trí tuệ nhân tạo)</strong> — Thiết kế và đối chiếu 3 cấp độ Prompt (Cơ bản → Cải tiến → Nâng cao) cho 3 tác vụ học tập cốt lõi của sinh viên ngành Luật, kèm phân tích cơ chế hoạt động của LLM và 6 nguyên tắc vàng.</p>
@@ -64,12 +68,13 @@
           <li><a href="bai-4.html">Bài 4: Hợp tác trực tuyến</a></li>
           <li><a href="bai-5.html">Bài 5: Sáng tạo với AI</a></li>
           <li><a href="bai-6.html">Bài 6: AI có trách nhiệm</a></li>
+          <li><a href="reflection.html">Tổng kết &amp; Đánh giá</a></li>
         </ul>
       </aside>
 
       <article class="article-body">
         <section id="muc-tieu" class="content-block">
-          <h2 >1. Mục tiêu và phân tích 3 tác vụ học tập thực tế</h2>
+          <h2>1. Mục tiêu và phân tích 3 tác vụ học tập thực tế</h2>
           <p>Bám sát yêu cầu Mục 3.4 và kết nối trực tiếp chủ đề nghiên cứu ngành Luật từ <a href="bai-2.html">Bài 2</a>, mình lựa chọn <strong>3 tác vụ học tập cốt lõi</strong> có mức độ rủi ro ảo giác (hallucination) cao nếu viết Prompt hời hợt:</p>
           <ol>
             <li><strong>Tác vụ 1 — Tóm tắt tài liệu học thuật:</strong> Trích yếu bài báo khoa học <em>Nguyen &amp; Le (2021)</em> về bảo vệ quyền phụ nữ trước quấy rối tình dục tại nơi làm việc (BLLĐ 2019).</li>
@@ -79,18 +84,17 @@
         </section>
 
         <section id="minh-chung" class="content-block">
-          <h2 >2. Ảnh chụp đối chiếu trực quan 3 Tác vụ × 3 Phiên bản Prompt</h2>
+          <h2>2. Ảnh chụp đối chiếu trực quan 3 Tác vụ × 3 Phiên bản Prompt</h2>
           <figure class="evidence-figure">
             <img src="assets/images/bai3-prompt.png" alt="Đối chiếu trực quan 3 tác vụ học tập và 9 phiên bản Prompt Cơ bản, Cải tiến, Nâng cao">
             <figcaption class="evidence-caption">
               <span><strong>Hình 3.1:</strong> Ma trận so sánh trực diện 9 phiên bản Prompt (Cơ bản → Cải tiến → Nâng cao) kèm thang điểm chất lượng đầu ra và 4 cơ chế hoạt động của LLM.</span>
-              <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Phóng to ảnh</span>
             </figcaption>
           </figure>
         </section>
 
         <section id="chi-tiet" class="content-block">
-          <h2 >3. Bảng so sánh chi tiết các phiên bản Prompt &amp; Kết quả AI</h2>
+          <h2>3. Bảng so sánh chi tiết các phiên bản Prompt &amp; Kết quả AI</h2>
 
           <h3>Tác vụ 1 — Tóm tắt bài đọc học thuật (Nguyen &amp; Le, 2021)</h3>
           <div class="table-wrap">
@@ -119,7 +123,7 @@
         </section>
 
         <section id="co-che" class="content-block">
-          <h2 >4. Phân tích chuyên sâu dưới góc độ cơ chế hoạt động của LLM</h2>
+          <h2>4. Phân tích chuyên sâu dưới góc độ cơ chế hoạt động của LLM</h2>
           <ol>
             <li><strong>Thu hẹp phân phối xác suất Token (Next-Token Prediction):</strong> LLM sinh chữ theo xác suất có điều kiện dựa trên ngữ cảnh trước đó. <code>[Role]</code> và <code>[Context]</code> khóa chặt không gian xác suất về đúng miền pháp luật Việt Nam thay vì trộn lẫn thông luật nước ngoài.</li>
             <li><strong>Điều hướng trọng số Tự chú ý (Self-Attention):</strong> Định dạng bảng, khung IRAC và ví dụ <em>Few-shot</em> giúp cơ chế Attention liên kết chính xác từng con số tình huống (20 ngày, 10%, 150 triệu) với từng điều khoản luật tương ứng.</li>
@@ -129,7 +133,7 @@
         </section>
 
         <section id="nguyen-tac" class="content-block">
-          <h2 >5. Tổng hợp 6 nguyên tắc vàng viết Prompt hiệu quả</h2>
+          <h2>5. Tổng hợp 6 nguyên tắc vàng viết Prompt hiệu quả</h2>
           <ul>
             <li><strong>1. Chuẩn hóa khung R-C-T-F-C:</strong> Luôn đủ Vai trò, Bối cảnh, Nhiệm vụ, Định dạng và Ràng buộc.</li>
             <li><strong>2. Neo văn bản nguồn (Context Grounding):</strong> Dán trích đoạn luật/bài báo cần xử lý thay vì tin vào trí nhớ của AI.</li>
@@ -157,63 +161,52 @@
     </div>
   </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <div class="footer-label">(Giới thiệu)</div>
-        <p class="footer-statement">Hồ sơ năng lực số tổng hợp 6 bài tập bắt buộc của học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true">HD</span>
+            <span class="footer-brand-name">Nguyễn Huy Dũng</span>
+          </div>
+          <p class="footer-statement">Hồ sơ năng lực số tổng hợp 6 bài tập bắt buộc của học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.</p>
+        </div>
+        <nav aria-label="Điều hướng chân trang">
+          <div class="footer-label">Điều hướng</div>
+          <ul class="footer-list">
+            <li><a href="index.html">Giới thiệu</a></li>
+            <li><a href="projects.html">Dự án</a></li>
+            <li><a href="reflection.html">Tổng kết</a></li>
+            <li><a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF (9 trang)</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="6 hồ sơ bài tập">
+          <div class="footer-label">6 Hồ sơ bài tập</div>
+          <ul class="footer-list">
+            <li><a href="bai-1.html"><span class="fl-code">§ 01</span>Quản lý tệp tin</a></li>
+            <li><a href="bai-2.html"><span class="fl-code">§ 02</span>Tìm kiếm học thuật</a></li>
+            <li><a href="bai-3.html"><span class="fl-code">§ 03</span>Prompt Engineering</a></li>
+            <li><a href="bai-4.html"><span class="fl-code">§ 04</span>Hợp tác trực tuyến</a></li>
+            <li><a href="bai-5.html"><span class="fl-code">§ 05</span>Sáng tạo với AI</a></li>
+            <li><a href="bai-6.html"><span class="fl-code">§ 06</span>AI có trách nhiệm</a></li>
+          </ul>
+        </nav>
+        <div>
+          <div class="footer-label">Thông tin sinh viên</div>
+          <ul class="footer-list">
+            <li>MSSV 25063069</li>
+            <li>K70 Luật Kinh doanh</li>
+            <li>Trường Đại học Luật, ĐHQGHN</li>
+            <li><a href="https://github.com/nguyenhuydung584-ux/digital-portfolio" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a></li>
+          </ul>
+        </div>
       </div>
-      <nav aria-label="Điều hướng chân trang">
-        <div class="footer-label">(Điều hướng)</div>
-        <ul class="footer-list">
-          <li><a href="index.html">Giới thiệu</a></li>
-          <li><a href="projects.html">Dự án</a></li>
-          <li><a href="reflection.html">Tổng kết</a></li>
-          <li><a href="pdf/Portfolio_NguyenHuyDung_25063069.pdf" target="_blank" rel="noopener">Bản PDF (9 trang)</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="6 hồ sơ bài tập">
-        <div class="footer-label">(6 Hồ sơ)</div>
-        <ul class="footer-list">
-          <li><a href="bai-1.html"><span class="fl-code">§ 01</span>Quản lý tệp tin</a></li>
-          <li><a href="bai-2.html"><span class="fl-code">§ 02</span>Tìm kiếm học thuật</a></li>
-          <li><a href="bai-3.html"><span class="fl-code">§ 03</span>Prompt Engineering</a></li>
-          <li><a href="bai-4.html"><span class="fl-code">§ 04</span>Hợp tác trực tuyến</a></li>
-          <li><a href="bai-5.html"><span class="fl-code">§ 05</span>Sáng tạo với AI</a></li>
-          <li><a href="bai-6.html"><span class="fl-code">§ 06</span>AI có trách nhiệm</a></li>
-        </ul>
-      </nav>
-      <div>
-        <div class="footer-label">(Thông tin)</div>
-        <ul class="footer-list">
-          <li>MSSV 25063069</li>
-          <li>K70 Luật Kinh doanh</li>
-          <li>Trường Đại học Luật, ĐHQGHN</li>
-          <li><a href="https://github.com/nguyenhuydung584-ux/digital-portfolio" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <span>© 2026 Nguyễn Huy Dũng · Trường Đại học Luật, ĐHQGHN (VNU-UL)</span>
+        <button type="button" class="footer-top-btn" data-back-to-top>↑ Lên đầu trang</button>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 Nguyễn Huy Dũng · VNU-UL</span>
-      <button type="button" class="footer-top-btn" data-back-to-top>[↑ Lên đầu trang]</button>
-    </div>
-  </div>
-  <div class="footer-wordmark" aria-hidden="true"><span>Nguyễn Huy Dũng</span></div>
-</footer>
-
-  <nav class="museum-dock" aria-label="Chuyển nhanh giữa 6 phòng hồ sơ">
-  <a href="index.html">Trang chủ</a>
-  <span class="dock-sep" aria-hidden="true"></span>
-  <a href="bai-1.html">§ 01</a>
-    <a href="bai-2.html">§ 02</a>
-    <a href="bai-3.html" aria-current="page">§ 03</a>
-    <a href="bai-4.html">§ 04</a>
-    <a href="bai-5.html">§ 05</a>
-    <a href="bai-6.html">§ 06</a>
-  <span class="dock-sep" aria-hidden="true"></span>
-  <a href="reflection.html">Tổng kết</a>
-</nav>
+  </footer>
 
   <script src="assets/js/main.js"></script>
 </body>

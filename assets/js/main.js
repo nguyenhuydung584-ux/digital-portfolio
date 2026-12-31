@@ -1,405 +1,43 @@
-/* Digital Portfolio Interactive Scripts — Accessible + React Bits Motion Layer + Fontshare Controls */
+/* Digital Portfolio — Modern Editorial LegalTech Interactions */
 (function () {
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 0. Fontshare-Inspired Reading Controls (Font Size 15/16/18px + Warm Paper / Foundry Charcoal Toggle)
-  const rootEl = document.documentElement;
-  const scales = [
-    { id: 'default', label: '16px', title: 'Cỡ chữ chuẩn (16px) — Nhấn để tăng lên 18px' },
-    { id: 'large', label: '18px', title: 'Cỡ chữ lớn (18px) — Nhấn để thu gọn 15px' },
-    { id: 'compact', label: '15px', title: 'Cỡ chữ gọn (15px) — Nhấn để về chuẩn 16px' }
-  ];
-
-  const getSaved = (k) => {
-    try { return window.localStorage.getItem(k); } catch (_) { return null; }
-  };
-  const setSaved = (k, v) => {
-    try { window.localStorage.setItem(k, v); } catch (_) {}
-  };
-
-  const savedScale = getSaved('dp-font-scale');
-  const savedTheme = getSaved('dp-theme');
-  let scaleIdx = Math.max(0, scales.findIndex((s) => s.id === (savedScale || rootEl.getAttribute('data-font-scale') || 'default')));
-  let isFoundry = savedTheme ? savedTheme === 'foundry' : rootEl.getAttribute('data-theme') === 'foundry';
-
-  const applyReadingPrefs = (emitEvent) => {
-    const sc = scales[scaleIdx];
-    if (sc.id === 'default') rootEl.removeAttribute('data-font-scale');
-    else rootEl.setAttribute('data-font-scale', sc.id);
-
-    if (isFoundry) rootEl.setAttribute('data-theme', 'foundry');
-    else rootEl.removeAttribute('data-theme');
-
-    const sizeBtn = document.querySelector('[data-font-scale-btn]');
-    if (sizeBtn) {
-      sizeBtn.innerHTML = `Aa <span class="size-chip">${sc.label}</span>`;
-      sizeBtn.setAttribute('aria-label', sc.title);
-      sizeBtn.setAttribute('title', sc.title);
-      sizeBtn.classList.toggle('is-on', sc.id !== 'default');
-    }
-
-    const themeBtn = document.querySelector('[data-theme-toggle]');
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-pressed', String(isFoundry));
-      themeBtn.setAttribute('title', isFoundry ? 'Chuyển sang nền Giấy ấm' : 'Chuyển sang nền Than chì Fontshare (#111)');
-      themeBtn.classList.toggle('is-on', isFoundry);
-      themeBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><span>${isFoundry ? 'Giấy ấm' : 'Than chì'}</span>`;
-    }
-
-    if (emitEvent) {
-      window.dispatchEvent(new CustomEvent('dp-theme-change', { detail: { foundry: isFoundry } }));
-    }
-  };
-
-  const navContainer = document.querySelector('.nav-links');
-  if (navContainer && !navContainer.querySelector('.foundry-controls')) {
-    const group = document.createElement('div');
-    group.className = 'foundry-controls';
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', 'Tùy chỉnh hiển thị đọc hồ sơ');
-    group.innerHTML = `
-      <button type="button" class="foundry-btn" data-font-scale-btn>Aa <span class="size-chip">16px</span></button>
-      <button type="button" class="foundry-btn" data-theme-toggle aria-pressed="false"></button>
-    `;
-    const cta = navContainer.querySelector('.nav-cta');
-    if (cta) navContainer.insertBefore(group, cta);
-    else navContainer.appendChild(group);
-
-    group.querySelector('[data-font-scale-btn]').addEventListener('click', () => {
-      scaleIdx = (scaleIdx + 1) % scales.length;
-      setSaved('dp-font-scale', scales[scaleIdx].id);
-      applyReadingPrefs(false);
-    });
-    group.querySelector('[data-theme-toggle]').addEventListener('click', (e) => {
-      const nextFoundry = !isFoundry;
-      const commit = () => {
-        isFoundry = nextFoundry;
-        setSaved('dp-theme', isFoundry ? 'foundry' : 'paper');
-        applyReadingPrefs(true);
-      };
-
-      if (!prefersReduced && typeof document.startViewTransition === 'function') {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = rect.left + rect.width / 2;
-        const y = rect.top + rect.height / 2;
-        const endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-        const vt = document.startViewTransition(commit);
-        vt.ready.then(() => {
-          document.documentElement.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
-            { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
-          );
-        }).catch(() => {});
-      } else {
-        commit();
-      }
-    });
-  }
-  applyReadingPrefs(false);
-
-  // 1. Reading progress indicator
-  const bar = document.querySelector('.read-progress');
-  if (bar) {
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      const scrolled = h.scrollTop || document.body.scrollTop;
-      const max = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
+  // 1. Reading progress bar
+  const progressBar = document.querySelector('.read-progress');
+  if (progressBar) {
+    const updateProgress = () => {
+      const el = document.documentElement;
+      const scrolled = el.scrollTop || document.body.scrollTop;
+      const max = (el.scrollHeight || document.body.scrollHeight) - el.clientHeight;
       const pct = max > 0 ? Math.min(100, (scrolled / max) * 100) : 0;
-      bar.style.width = pct + '%';
-    }, { passive: true });
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
   }
 
   // 2. Mobile navigation menu
-  const toggle = document.querySelector('.nav-toggle');
-  const nav = document.querySelector('.nav-links');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
-
-  // 3. React Bits-inspired DotGrid in Hero (positioned strictly inside .hero, low-cost 2D canvas)
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    const canvas = document.createElement('canvas');
-    canvas.className = 'rb-dotgrid';
-    canvas.setAttribute('aria-hidden', 'true');
-    hero.insertBefore(canvas, hero.firstChild);
-    const ctx = canvas.getContext('2d');
-
-    if (ctx) {
-      let width = 0;
-      let height = 0;
-      const gap = 28;
-      const pointer = { x: -9999, y: -9999, active: false };
-      let rafId = null;
-
-      const draw = () => {
-        rafId = null;
-        ctx.clearRect(0, 0, width, height);
-        const radius = 140;
-        for (let y = 18; y < height; y += gap) {
-          for (let x = 18; x < width; x += gap) {
-            let dotR = 1.1;
-            let alpha = 0.14;
-            let dx = 0;
-            let dy = 0;
-            if (pointer.active && !prefersReduced) {
-              const rx = x - pointer.x;
-              const ry = y - pointer.y;
-              const dist = Math.hypot(rx, ry);
-              if (dist < radius && dist > 0.01) {
-                const t = 1 - dist / radius;
-                dotR = 1.1 + t * 1.6;
-                alpha = 0.14 + t * 0.42;
-                const push = t * 4.5;
-                dx = (rx / dist) * push;
-                dy = (ry / dist) * push;
-              }
-            }
-            const isDark = document.documentElement.getAttribute('data-theme') === 'foundry';
-            ctx.fillStyle = isDark
-              ? `rgba(247, 245, 223, ${(alpha * 0.92).toFixed(3)})`
-              : `rgba(30, 58, 95, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(x + dx, y + dy, dotR, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      };
-
-      const scheduleDraw = () => {
-        if (!rafId) rafId = window.requestAnimationFrame(draw);
-      };
-
-      const resize = () => {
-        const rect = hero.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        width = Math.max(1, Math.floor(rect.width));
-        height = Math.max(1, Math.floor(rect.height));
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        draw();
-      };
-
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-      window.addEventListener('dp-theme-change', scheduleDraw);
-      if (!prefersReduced) {
-        hero.addEventListener('pointermove', (e) => {
-          const rect = hero.getBoundingClientRect();
-          pointer.x = e.clientX - rect.left;
-          pointer.y = e.clientY - rect.top;
-          pointer.active = true;
-          scheduleDraw();
-        }, { passive: true });
-        hero.addEventListener('pointerleave', () => {
-          pointer.active = false;
-          scheduleDraw();
-        }, { passive: true });
-      }
-    }
-  }
-
-  // 4. React Bits-inspired SplitText word entrance on [data-rb-split]
-  document.querySelectorAll('[data-rb-split]').forEach((el) => {
-    const raw = el.textContent.trim();
-    if (!raw || prefersReduced) return;
-    el.setAttribute('aria-label', raw);
-    const words = raw.split(/\s+/);
-    el.textContent = '';
-    words.forEach((word, idx) => {
-      const span = document.createElement('span');
-      span.className = 'rb-word';
-      span.setAttribute('aria-hidden', 'true');
-      span.textContent = word;
-      span.style.animationDelay = `${idx * 28}ms`;
-      el.appendChild(span);
-      if (idx < words.length - 1) el.appendChild(document.createTextNode(' '));
-    });
-  });
-
-  // 5. React Bits-inspired one-shot CountUp on [data-rb-count]
-  if (!prefersReduced) {
-    document.querySelectorAll('[data-rb-count]').forEach((el) => {
-      const target = parseInt(el.getAttribute('data-rb-count'), 10);
-      const suffix = el.getAttribute('data-rb-suffix') || '';
-      if (Number.isNaN(target)) return;
-      const duration = 680;
-      const start = performance.now();
-      const step = (now) => {
-        const p = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = Math.max(1, Math.round(eased * target));
-        el.textContent = `${val}${suffix}`;
-        if (p < 1) {
-          window.requestAnimationFrame(step);
-        } else {
-          el.textContent = `${target}${suffix}`;
-        }
-      };
-      window.requestAnimationFrame(step);
-    });
-  }
-
-  // 6. React Bits-inspired SpotlightCard hover glow on .project-card
-  if (!prefersReduced) {
-    document.querySelectorAll('.project-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--spot-x', `${(e.clientX - r.left).toFixed(1)}px`);
-        card.style.setProperty('--spot-y', `${(e.clientY - r.top).toFixed(1)}px`);
-        card.style.setProperty('--spot-o', '1');
-      }, { passive: true });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--spot-o', '0');
-      }, { passive: true });
-    });
-  }
-
-  // 7. React Bits-inspired FadeContent scroll entrance (once, staggered)
-  const fadeEls = document.querySelectorAll('[data-rb-fade]');
-  if (fadeEls.length > 0) {
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      fadeEls.forEach((el) => el.classList.add('is-in'));
-    } else {
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = parseInt(entry.target.getAttribute('data-rb-stagger') || '0', 10);
-            entry.target.style.transitionDelay = `${Math.min(idx, 5) * 45}ms`;
-            entry.target.classList.add('is-in');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-      fadeEls.forEach((el) => obs.observe(el));
-    }
-  }
-
-  // 8. Accessible Lightbox + React Bits-inspired FocusLens optical loupe on .evidence-figure
-  const figures = document.querySelectorAll('.evidence-figure');
-  if (figures.length > 0) {
-    const lb = document.createElement('div');
-    lb.className = 'lightbox';
-    lb.setAttribute('role', 'dialog');
-    lb.setAttribute('aria-modal', 'true');
-    lb.setAttribute('aria-label', 'Xem phóng to ảnh minh chứng');
-    lb.innerHTML = `
-      <button class="lightbox-close" type="button" aria-label="Đóng khung xem ảnh">&times;</button>
-      <div class="lightbox-inner">
-        <img src="" alt="">
-        <div class="lightbox-cap"></div>
-      </div>
-    `;
-    document.body.appendChild(lb);
-
-    const lbImg = lb.querySelector('img');
-    const lbCap = lb.querySelector('.lightbox-cap');
-    const closeBtn = lb.querySelector('.lightbox-close');
-    let lastTrigger = null;
-
-    const closeLb = () => {
-      lb.classList.remove('open');
-      if (lastTrigger) lastTrigger.focus();
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (navToggle && navLinks) {
+    const closeMenu = () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
     };
-    closeBtn.addEventListener('click', closeLb);
-    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (lb.classList.contains('open')) closeLb();
-        document.querySelectorAll('.lens-toggle[aria-pressed="true"]').forEach((btn) => btn.click());
-      }
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-
-    figures.forEach((fig) => {
-      const img = fig.querySelector('img');
-      if (!img) return;
-
-      // Wrap image in .figure-stage for FocusLens
-      const stage = document.createElement('div');
-      stage.className = 'figure-stage';
-      img.parentNode.insertBefore(stage, img);
-      stage.appendChild(img);
-
-      const lens = document.createElement('div');
-      lens.className = 'rb-lens';
-      lens.setAttribute('aria-hidden', 'true');
-      stage.appendChild(lens);
-
-      let lensOn = false;
-      const zoom = 2.2;
-
-      const updateLens = (clientX, clientY) => {
-        const rect = img.getBoundingClientRect();
-        const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
-        const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
-        lens.style.left = `${x}px`;
-        lens.style.top = `${y}px`;
-        lens.style.backgroundImage = `url("${img.src}")`;
-        lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
-        const lensHalf = 88;
-        lens.style.backgroundPosition = `${-(x * zoom - lensHalf)}px ${-(y * zoom - lensHalf)}px`;
-        lens.classList.add('visible');
-      };
-
-      // Inject FocusLens toggle button in figcaption
-      const caption = fig.querySelector('.evidence-caption');
-      if (caption) {
-        const actions = document.createElement('div');
-        actions.className = 'figure-actions';
-
-        const lensBtn = document.createElement('button');
-        lensBtn.type = 'button';
-        lensBtn.className = 'lens-toggle';
-        lensBtn.setAttribute('aria-pressed', 'false');
-        lensBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Soi chi tiết`;
-        lensBtn.addEventListener('click', () => {
-          lensOn = !lensOn;
-          lensBtn.setAttribute('aria-pressed', String(lensOn));
-          stage.classList.toggle('lens-active', lensOn);
-          if (!lensOn) lens.classList.remove('visible');
-        });
-
-        const existingHint = caption.querySelector('.zoom-hint');
-        actions.appendChild(lensBtn);
-        if (existingHint) actions.appendChild(existingHint);
-        caption.appendChild(actions);
-      }
-
-      stage.addEventListener('pointermove', (e) => {
-        if (!lensOn) return;
-        updateLens(e.clientX, e.clientY);
-      }, { passive: true });
-      stage.addEventListener('pointerleave', () => {
-        lens.classList.remove('visible');
-      }, { passive: true });
-
-      img.setAttribute('tabindex', '0');
-      img.setAttribute('role', 'button');
-      const openImg = () => {
-        if (lensOn) return;
-        lastTrigger = img;
-        lbImg.src = img.src;
-        lbImg.alt = img.alt;
-        const cap = fig.querySelector('.evidence-caption span');
-        lbCap.textContent = cap ? cap.textContent : img.alt;
-        lb.classList.add('open');
-        closeBtn.focus();
-      };
-      img.addEventListener('click', openImg);
-      img.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openImg();
-        }
-      });
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
     });
   }
 
-  // 9. Copy-to-clipboard buttons (layout-locked + SVG checkmark morph + floating toast)
+  // 3. Toast notification helper
   let toastEl = null;
   let toastTimer = null;
   const showToast = (msg) => {
@@ -410,53 +48,105 @@
       toastEl.setAttribute('aria-live', 'polite');
       document.body.appendChild(toastEl);
     }
-    toastEl.innerHTML = `<svg class="icon icon-check-draw" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`;
+    toastEl.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`;
     toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.classList.remove('is-visible'); }, 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2300);
   };
 
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const box = btn.closest('.code-box');
-      const pre = box ? box.querySelector('pre') : null;
-      if (!pre) return;
-      const lockedW = Math.ceil(btn.getBoundingClientRect().width);
-      btn.style.minWidth = `${lockedW}px`;
-      const oldHTML = btn.innerHTML;
-      try {
-        await navigator.clipboard.writeText(pre.innerText.trim());
-        btn.innerHTML = `<svg class="icon icon-check-draw" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Đã chép`;
-        showToast('Đã sao chép đoạn mã vào bộ nhớ tạm');
-        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 1800);
-      } catch (_) {
-        btn.textContent = 'Không thể sao chép';
-        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 1800);
+  // 4. Shared Accessible Lightbox
+  let lightbox = null;
+  let lbImg = null;
+  let lbCap = null;
+  let lbClose = null;
+  let lastFocus = null;
+
+  const ensureLightbox = () => {
+    if (lightbox) return;
+    lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Xem phóng to hình ảnh');
+    lightbox.innerHTML = `
+      <button class="lightbox-close" type="button" aria-label="Đóng khung xem ảnh">&times;</button>
+      <div class="lightbox-inner">
+        <img src="" alt="">
+        <div class="lightbox-cap"></div>
+      </div>
+    `;
+    document.body.appendChild(lightbox);
+    lbImg = lightbox.querySelector('img');
+    lbCap = lightbox.querySelector('.lightbox-cap');
+    lbClose = lightbox.querySelector('.lightbox-close');
+
+    const closeLb = () => {
+      lightbox.classList.remove('open');
+      if (lastFocus) lastFocus.focus();
+    };
+    lbClose.addEventListener('click', closeLb);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLb();
+    });
+  };
+
+  const openLightbox = (src, alt, captionText, triggerEl) => {
+    ensureLightbox();
+    lastFocus = triggerEl || document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbCap.textContent = captionText || alt || '';
+    lightbox.classList.add('open');
+    lbClose.focus();
+  };
+
+  // Attach single clean Lightbox trigger to every .evidence-figure
+  document.querySelectorAll('.evidence-figure').forEach((fig) => {
+    const img = fig.querySelector('img');
+    if (!img) return;
+
+    if (!img.parentElement.classList.contains('figure-stage')) {
+      const stage = document.createElement('div');
+      stage.className = 'figure-stage';
+      img.parentNode.insertBefore(stage, img);
+      stage.appendChild(img);
+    }
+
+    const capEl = fig.querySelector('.evidence-caption');
+    const capTextEl = capEl ? capEl.querySelector('span') : null;
+    const getCaption = () => (capTextEl ? capTextEl.textContent.trim() : img.alt);
+
+    const launch = (trigger) => openLightbox(img.src, img.alt, getCaption(), trigger);
+
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', `Phóng to: ${img.alt}`);
+    img.addEventListener('click', () => launch(img));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        launch(img);
       }
     });
+
+    if (capEl && !capEl.querySelector('.figure-zoom-btn')) {
+      const oldHint = capEl.querySelector('.zoom-hint');
+      if (oldHint) oldHint.remove();
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'figure-zoom-btn';
+      btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Phóng to</span>`;
+      btn.addEventListener('click', () => launch(btn));
+      capEl.appendChild(btn);
+    }
   });
 
-  // 10. Subtle TOC Scrollspy on detail pages
-  const tocLinks = document.querySelectorAll('.toc-list a[href^="#"]');
-  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
-    const sections = Array.from(tocLinks)
-      .map((a) => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          tocLinks.forEach((l) => l.classList.remove('is-current'));
-          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
-          if (active) active.classList.add('is-current');
-        }
-      });
-    }, { rootMargin: '-20% 0px -65% 0px' });
-    sections.forEach((s) => obs.observe(s));
-  }
-
-  // 11. Vasari / Museum Tour — Interactive 3D Dossier Stage & 12-Week Timeline Scrubber
-  const stageWrap = document.querySelector('[data-museum-stage]');
-  if (stageWrap) {
+  // 5. Interactive 6-Dossier Editorial Showcase (Homepage § 02)
+  const showcase = document.querySelector('[data-showcase]');
+  if (showcase) {
     const exhibits = [
       {
         code: '§ 01',
@@ -468,6 +158,8 @@
           'Cấu trúc 6 phân hệ PARA (00_Inbox đến 99_Archive) với 20 tệp mẫu',
           'Phân biệt xóa tạm Recycle Bin với xóa vĩnh viễn Shift + Delete'
         ],
+        img: 'assets/images/bai1-folders.png',
+        alt: 'Hồ sơ Bài 1: Cấu trúc thư mục PARA và quy tắc đặt tên ISO 8601',
         href: 'bai-1.html',
         pdf: null
       },
@@ -481,6 +173,8 @@
           '8 nguồn Nhóm B (ILO 2025, Palgrave 2022, VNUHCM JEBL có DOI)',
           'Danh mục tài liệu tham khảo định dạng chuẩn Harvard'
         ],
+        img: 'assets/images/bai2-search.png',
+        alt: 'Hồ sơ Bài 2: 6 toán tử nâng cao và xếp hạng 14 nguồn Bình đẳng giới trong lao động',
         href: 'bai-2.html',
         pdf: null
       },
@@ -494,6 +188,8 @@
           'Áp dụng Role Prompting, Chain-of-Thought, Few-shot và chống ảo giác',
           'Giải thích cơ chế Next-Token Prediction và Self-Attention của LLM'
         ],
+        img: 'assets/images/bai3-prompt.png',
+        alt: 'Hồ sơ Bài 3: Ma trận 9 phiên bản Prompt Engineering cho 3 tác vụ học tập',
         href: 'bai-3.html',
         pdf: 'weekly_assignments/Bai3_Muc3.4_VietPromptHieuQua_NguyenHuyDung_25063069.pdf'
       },
@@ -507,6 +203,8 @@
           'Đóng góp ~1.250 từ qua 9 lượt Version History & Suggesting Mode',
           'Họp chốt 5/5 thành viên trên Google Meet lúc 22:12 ngày 12/11/2026'
         ],
+        img: 'assets/images/bai4-kanban.png',
+        alt: 'Hồ sơ Bài 4: Không gian cộng tác nhóm 5 thành viên trên Trello, Docs, Drive và Meet',
         href: 'bai-4.html',
         pdf: null
       },
@@ -520,6 +218,8 @@
           'Đóng góp kiểm chứng điều luật & biên tập cá nhân chiếm trên 55%',
           'So sánh ưu – nhược điểm thực tế của 3 công cụ AI tạo sinh'
         ],
+        img: 'assets/images/bai5-poster.png',
+        alt: 'Hồ sơ Bài 5: Poster Cẩm nang Bình đẳng giới và Môi trường làm việc an toàn BLLĐ 2019',
         href: 'bai-5.html',
         pdf: 'weekly_assignments/Bai5_Muc5.4_SangTaoNoiDungVoiAI_NguyenHuyDung_25063069.pdf'
       },
@@ -533,70 +233,41 @@
           'Quy tắc 20 phút tự nghĩ trước khi mở AI & Phép thử tự giải thích',
           'Trưng bày Infographic Đèn giao thông (Xanh–Vàng–Đỏ) gốc từ LMS'
         ],
+        img: 'assets/images/bai6-real-infographic.png',
+        alt: 'Hồ sơ Bài 6: Infographic Đèn giao thông và Bộ 7 nguyên tắc sử dụng AI có trách nhiệm',
         href: 'bai-6.html',
         pdf: null
       }
     ];
 
-    const cards = Array.from(stageWrap.querySelectorAll('.dossier-3d'));
-    const ticks = Array.from(stageWrap.querySelectorAll('.timeline-tick'));
-    const counterEl = stageWrap.querySelector('.stage-counter');
-    const prevBtn = stageWrap.querySelector('[data-stage-prev]');
-    const nextBtn = stageWrap.querySelector('[data-stage-next]');
-    const deck = stageWrap.querySelector('.stage-deck');
+    const tabs = Array.from(showcase.querySelectorAll('.timeline-tab'));
+    const frame = showcase.querySelector('.showcase-frame');
+    const previewImg = showcase.querySelector('[data-showcase-img]');
+    const zoomBtn = showcase.querySelector('[data-showcase-zoom]');
+    const counter = showcase.querySelector('.showcase-counter');
+    const prevBtn = showcase.querySelector('[data-stage-prev]');
+    const nextBtn = showcase.querySelector('[data-stage-next]');
+    const inspSig = showcase.querySelector('[data-insp-sig]');
+    const inspMod = showcase.querySelector('[data-insp-mod]');
+    const inspTitle = showcase.querySelector('[data-insp-title]');
+    const inspDesc = showcase.querySelector('[data-insp-desc]');
+    const inspPoints = showcase.querySelector('[data-insp-points]');
+    const inspLink = showcase.querySelector('[data-insp-link]');
+    const inspPdf = showcase.querySelector('[data-insp-pdf]');
 
-    const inspSig = stageWrap.querySelector('[data-insp-sig]');
-    const inspMod = stageWrap.querySelector('[data-insp-mod]');
-    const inspTitle = stageWrap.querySelector('[data-insp-title]');
-    const inspDesc = stageWrap.querySelector('[data-insp-desc]');
-    const inspPoints = stageWrap.querySelector('[data-insp-points]');
-    const inspLink = stageWrap.querySelector('[data-insp-link]');
-    const inspPdf = stageWrap.querySelector('[data-insp-pdf]');
+    let activeIdx = 0;
 
-    let active = 0;
+    const render = (idx) => {
+      activeIdx = (idx + exhibits.length) % exhibits.length;
+      const item = exhibits[activeIdx];
 
-    const render = () => {
-      const n = exhibits.length;
-      cards.forEach((card, idx) => {
-        let diff = idx - active;
-        if (diff > n / 2) diff -= n;
-        if (diff < -n / 2) diff += n;
-
-        const abs = Math.abs(diff);
-        const isCurrent = diff === 0;
-        card.classList.toggle('is-active', isCurrent);
-        card.setAttribute('aria-pressed', String(isCurrent));
-
-        if (prefersReduced) {
-          card.style.opacity = isCurrent ? '1' : '0';
-          card.style.pointerEvents = isCurrent ? 'auto' : 'none';
-          card.style.transform = 'none';
-          card.style.zIndex = isCurrent ? '5' : '1';
-        } else if (abs > 2) {
-          card.style.opacity = '0';
-          card.style.pointerEvents = 'none';
-          card.style.transform = `translateX(${diff > 0 ? 320 : -320}px) translateZ(-260px) scale(0.76)`;
-          card.style.zIndex = '1';
-        } else {
-          const tx = diff * 145;
-          const tz = -abs * 115;
-          const ry = diff * -18;
-          const sc = 1 - abs * 0.1;
-          card.style.opacity = abs === 0 ? '1' : abs === 1 ? '0.82' : '0.42';
-          card.style.pointerEvents = 'auto';
-          card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
-          card.style.zIndex = String(10 - abs * 2);
-        }
-      });
-
-      ticks.forEach((t, idx) => {
-        const on = idx === active;
+      tabs.forEach((t, i) => {
+        const on = i === activeIdx;
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', String(on));
       });
 
-      const item = exhibits[active];
-      if (counterEl) counterEl.textContent = `0${active + 1} / 0${n}`;
+      if (counter) counter.textContent = `0${activeIdx + 1} / 0${exhibits.length}`;
       if (inspSig) inspSig.textContent = item.code;
       if (inspMod) inspMod.textContent = item.module;
       if (inspTitle) inspTitle.textContent = item.title;
@@ -618,344 +289,181 @@
           inspPdf.style.display = 'none';
         }
       }
-    };
-
-    const inspectorEl = stageWrap.querySelector('.exhibit-inspector');
-    let swapTimer = null;
-    const go = (nextIdx) => {
-      const n = exhibits.length;
-      const next = ((nextIdx % n) + n) % n;
-      if (next === active) return;
-      active = next;
-      if (inspectorEl && !prefersReduced) {
-        inspectorEl.classList.add('is-swapping');
-        clearTimeout(swapTimer);
-        swapTimer = setTimeout(() => {
-          render();
-          inspectorEl.classList.remove('is-swapping');
-        }, 95);
-      } else {
-        render();
+      if (previewImg) {
+        if (frame && !prefersReduced) {
+          frame.classList.add('is-switching');
+          setTimeout(() => {
+            previewImg.src = item.img;
+            previewImg.alt = item.alt;
+            frame.classList.remove('is-switching');
+          }, 90);
+        } else {
+          previewImg.src = item.img;
+          previewImg.alt = item.alt;
+        }
       }
     };
 
-    cards.forEach((card, idx) => {
-      card.addEventListener('click', () => {
-        if (idx !== active) go(idx);
-      });
-    });
-    ticks.forEach((t, idx) => {
-      t.addEventListener('click', () => go(idx));
-    });
-    if (prevBtn) prevBtn.addEventListener('click', () => go(active - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => go(active + 1));
+    tabs.forEach((tab, idx) => tab.addEventListener('click', () => render(idx)));
+    if (prevBtn) prevBtn.addEventListener('click', () => render(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => render(activeIdx + 1));
 
-    // Keyboard navigation when stage has focus
-    stageWrap.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+    showcase.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        render(activeIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        render(activeIdx - 1);
+      }
     });
 
-    // Touch / pointer swipe on the 3D deck
-    if (deck) {
-      let startX = null;
-      deck.addEventListener('pointerdown', (e) => { startX = e.clientX; });
-      deck.addEventListener('pointerup', (e) => {
-        if (startX === null) return;
-        const dx = e.clientX - startX;
-        startX = null;
-        if (Math.abs(dx) > 40) go(dx < 0 ? active + 1 : active - 1);
+    const openPreviewLightbox = (trigger) => {
+      const item = exhibits[activeIdx];
+      openLightbox(item.img, item.alt, `${item.code} — ${item.title}`, trigger);
+    };
+
+    if (previewImg) previewImg.addEventListener('click', () => openPreviewLightbox(previewImg));
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPreviewLightbox(zoomBtn);
       });
     }
-
-    render();
   }
 
-  // 12. Category Filter Toolbar on projects.html (with staggered 60fps card reveal)
-  const filterBtns = document.querySelectorAll('[data-filter]');
-  const filterCards = document.querySelectorAll('[data-category]');
+  // 6. Projects page category filter
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+  const projectCards = Array.from(document.querySelectorAll('.project-card[data-category]'));
   const filterCount = document.querySelector('[data-filter-count]');
-  if (filterBtns.length > 0 && filterCards.length > 0) {
+  if (filterBtns.length > 0 && projectCards.length > 0) {
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-filter');
         filterBtns.forEach((b) => {
-          const isAct = b === btn;
-          b.classList.toggle('is-active', isAct);
-          b.setAttribute('aria-pressed', String(isAct));
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
         });
         let shown = 0;
-        filterCards.forEach((card) => {
+        projectCards.forEach((card) => {
           const match = cat === 'all' || card.getAttribute('data-category') === cat;
           card.classList.toggle('is-hidden', !match);
           if (match) {
-            if (!prefersReduced) {
-              card.classList.remove('card-enter');
-              card.style.animationDelay = `${Math.min(shown, 5) * 28}ms`;
-              void card.offsetWidth;
-              card.classList.add('card-enter');
-            }
+            card.classList.add('is-in');
             shown += 1;
           }
         });
-        if (filterCount) filterCount.textContent = `Hiển thị ${shown} / ${filterCards.length} hồ sơ`;
+        if (filterCount) filterCount.textContent = `Hiển thị ${shown} / ${projectCards.length} hồ sơ`;
       });
     });
   }
 
-  // 13. Heron CTA 1-Click Copy LMS Portfolio URL (layout-locked + checkmark morph + toast)
-  document.querySelectorAll('[data-copy-url]').forEach((btn) => {
+  // 7. Copy buttons (code blocks & LMS URL)
+  const copyText = async (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  };
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const url = btn.getAttribute('data-copy-url') || window.location.href;
-      const lockedW = Math.ceil(btn.getBoundingClientRect().width);
-      btn.style.minWidth = `${lockedW}px`;
+      const box = btn.closest('.code-box');
+      const pre = box ? box.querySelector('pre') : null;
+      if (!pre) return;
       const oldHTML = btn.innerHTML;
       try {
-        await navigator.clipboard.writeText(url);
-        btn.innerHTML = `<svg class="icon icon-check-draw" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Đã sao chép</span>`;
-        btn.setAttribute('aria-live', 'polite');
-        showToast('Đã sao chép link nộp VNU LMS');
-        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 2200);
+        await copyText(pre.innerText.trim());
+        btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Đã sao chép`;
+        showToast('Đã sao chép nội dung vào bộ nhớ tạm');
       } catch (_) {
-        const label = btn.querySelector('[data-copy-label]') || btn;
-        label.textContent = 'Không thể sao chép';
-        setTimeout(() => { btn.innerHTML = oldHTML; btn.style.minWidth = ''; }, 2200);
+        btn.textContent = 'Không thể sao chép';
       }
+      setTimeout(() => { btn.innerHTML = oldHTML; }, 1800);
     });
   });
 
-  // 13b. Footer back-to-top (moves focus to brand link for keyboard users)
+  document.querySelectorAll('[data-copy-url]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-copy-url');
+      const label = btn.querySelector('[data-copy-label]');
+      const oldText = label ? label.textContent : btn.textContent;
+      try {
+        await copyText(url);
+        if (label) label.textContent = 'Đã sao chép link LMS';
+        showToast('Đã sao chép link Portfolio để nộp VNU LMS');
+      } catch (_) {
+        if (label) label.textContent = 'Không thể sao chép';
+      }
+      setTimeout(() => {
+        if (label) label.textContent = oldText;
+      }, 2000);
+    });
+  });
+
+  // 8. Deterministic TOC Scrollspy on detail pages
+  const tocLinks = Array.from(document.querySelectorAll('.toc-list a[href^="#"]'));
+  if (tocLinks.length > 0) {
+    const targets = tocLinks
+      .map((a) => ({ link: a, section: document.querySelector(a.getAttribute('href')) }))
+      .filter((item) => item.section);
+
+    const updateToc = () => {
+      if (targets.length === 0) return;
+      const offset = 130;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      let current = targets[0];
+      if (atBottom) {
+        current = targets[targets.length - 1];
+      } else {
+        for (const item of targets) {
+          if (item.section.getBoundingClientRect().top <= offset) {
+            current = item;
+          }
+        }
+      }
+      targets.forEach((item) => item.link.classList.toggle('is-current', item === current));
+    };
+
+    window.addEventListener('scroll', updateToc, { passive: true });
+    updateToc();
+  }
+
+  // 9. Back to top button
   document.querySelectorAll('[data-back-to-top]').forEach((btn) => {
     btn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
-      const brand = document.querySelector('.brand');
-      if (brand) brand.focus({ preventScroll: true });
     });
   });
 
-  // 14. Fontshare-Inspired Interactive Colophon & Type Specimen Strip (reflection.html)
-  const colophon = document.querySelector('[data-colophon]');
-  if (colophon) {
-    const slider = colophon.querySelector('[data-specimen-slider]');
-    const readout = colophon.querySelector('[data-specimen-readout]');
-    const inputs = Array.from(colophon.querySelectorAll('.specimen-input'));
-    const presetBtns = Array.from(colophon.querySelectorAll('[data-specimen-preset]'));
-    const resetBtn = colophon.querySelector('[data-specimen-reset]');
-
-    const presets = {
-      law: 'Hồ sơ năng lực số Luật Kinh doanh — Nguyễn Huy Dũng (ĐHQGHN)',
-      tt49: 'Sử dụng AI minh bạch, trung thực học thuật theo Thông tư 49/2026/TT-BGDĐT.',
-      diacritics: 'Ă Â Đ Ê Ô Ơ Ư · ồ ố ổ ỗ ộ · ề ế ể ễ ệ · ừ ứ ử ữ ự · 0123456789'
-    };
-
-    const setSize = (px) => {
-      colophon.style.setProperty('--specimen-size', `${px}px`);
-      if (readout) readout.textContent = `${px}px`;
-      if (slider) slider.value = String(px);
-    };
-
-    const applyPreset = (key) => {
-      const txt = presets[key] || presets.law;
-      inputs.forEach((inp) => { inp.value = txt; });
-      presetBtns.forEach((b) => {
-        const on = b.getAttribute('data-specimen-preset') === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-    };
-
-    if (slider) {
-      slider.addEventListener('input', () => setSize(slider.value));
+  // 10. Subtle scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (revealEls.length > 0) {
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+      );
+      revealEls.forEach((el) => obs.observe(el));
     }
-    presetBtns.forEach((btn) => {
-      btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-specimen-preset')));
-    });
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        setSize(28);
-        applyPreset('law');
-      });
-    }
-    inputs.forEach((inp) => {
-      inp.addEventListener('input', () => {
-        presetBtns.forEach((b) => {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-      });
-    });
-  }
-
-  // 15. Shared-Element Sliding Spring Pill (Filter Bar, Colophon Presets & Museum Dock)
-  const attachSlidePill = (containerSelector, itemSelector) => {
-    const container = document.querySelector(containerSelector);
-    if (!container) return;
-    const items = Array.from(container.querySelectorAll(itemSelector));
-    if (items.length === 0) return;
-
-    container.classList.add('has-slide-pill');
-    const pill = document.createElement('span');
-    pill.className = 'slide-pill';
-    pill.setAttribute('aria-hidden', 'true');
-    container.insertBefore(pill, container.firstChild);
-
-    const sync = (target) => {
-      const activeEl = target || container.querySelector(`${itemSelector}.is-active`);
-      if (!activeEl) {
-        pill.style.opacity = '0';
-        return;
-      }
-      pill.style.width = `${activeEl.offsetWidth}px`;
-      pill.style.height = `${activeEl.offsetHeight}px`;
-      pill.style.transform = `translate3d(${activeEl.offsetLeft}px, ${activeEl.offsetTop}px, 0)`;
-      pill.style.opacity = '1';
-    };
-
-    items.forEach((item) => {
-      item.addEventListener('click', () => window.requestAnimationFrame(() => sync(item)));
-    });
-    window.addEventListener('resize', () => sync(), { passive: true });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => sync());
-    }
-    window.requestAnimationFrame(() => sync());
-  };
-
-  attachSlidePill('.filter-group', '.filter-btn');
-  attachSlidePill('.specimen-presets', '.preset-pill');
-
-  // Smooth Hover Glide Pill inside .museum-dock
-  const dockEl = document.querySelector('.museum-dock');
-  if (dockEl && !prefersReduced) {
-    dockEl.classList.add('has-dock-glide');
-    const hoverPill = document.createElement('span');
-    hoverPill.className = 'dock-hover-pill';
-    hoverPill.setAttribute('aria-hidden', 'true');
-    dockEl.insertBefore(hoverPill, dockEl.firstChild);
-
-    const dockLinks = dockEl.querySelectorAll('a:not([aria-current="page"])');
-    dockLinks.forEach((link) => {
-      link.addEventListener('pointerenter', () => {
-        hoverPill.style.width = `${link.offsetWidth}px`;
-        hoverPill.style.height = `${link.offsetHeight}px`;
-        hoverPill.style.transform = `translate3d(${link.offsetLeft}px, 0, 0)`;
-        hoverPill.style.opacity = '1';
-      });
-    });
-    dockEl.addEventListener('pointerleave', () => {
-      hoverPill.style.opacity = '0';
-    });
-  }
-
-  // 16. Contextual Floating Reading Progress % HUD (integrated in .museum-dock on bai-1..6, floating pill elsewhere)
-  const ringCircumference = 2 * Math.PI * 8; // r=8 -> ~50.265
-  const createRingMarkup = () => `
-    <svg class="hud-ring" viewBox="0 0 20 20" aria-hidden="true">
-      <circle class="hud-ring-track" cx="10" cy="10" r="8"/>
-      <circle class="hud-ring-fill" cx="10" cy="10" r="8" stroke-dasharray="${ringCircumference.toFixed(2)}" stroke-dashoffset="${ringCircumference.toFixed(2)}"/>
-    </svg>
-    <span class="hud-pct">0%</span>
-  `;
-
-  let hudFill = null;
-  let hudPct = null;
-  let floatingHud = null;
-
-  if (dockEl) {
-    const sep = document.createElement('span');
-    sep.className = 'dock-sep';
-    sep.setAttribute('aria-hidden', 'true');
-    const dockProg = document.createElement('button');
-    dockProg.type = 'button';
-    dockProg.className = 'dock-progress';
-    dockProg.setAttribute('aria-label', 'Tiến độ đọc — Nhấn để cuộn về đầu trang');
-    dockProg.title = 'Tiến độ đọc — Nhấn để lên đầu trang';
-    dockProg.innerHTML = createRingMarkup();
-    dockEl.appendChild(sep);
-    dockEl.appendChild(dockProg);
-    hudFill = dockProg.querySelector('.hud-ring-fill');
-    hudPct = dockProg.querySelector('.hud-pct');
-    dockProg.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
-    });
-  } else {
-    floatingHud = document.createElement('button');
-    floatingHud.type = 'button';
-    floatingHud.className = 'reading-hud';
-    floatingHud.setAttribute('aria-label', 'Tiến độ đọc — Nhấn để cuộn về đầu trang');
-    floatingHud.title = 'Nhấn để lên đầu trang';
-    floatingHud.innerHTML = createRingMarkup();
-    document.body.appendChild(floatingHud);
-    hudFill = floatingHud.querySelector('.hud-ring-fill');
-    hudPct = floatingHud.querySelector('.hud-pct');
-    floatingHud.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
-    });
-  }
-
-  if (hudFill && hudPct) {
-    const updateHud = () => {
-      const h = document.documentElement;
-      const scrolled = h.scrollTop || document.body.scrollTop;
-      const max = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, scrolled / max)) : 0;
-      const pct = Math.round(ratio * 100);
-      hudFill.style.strokeDashoffset = (ringCircumference * (1 - ratio)).toFixed(2);
-      hudPct.textContent = `${pct}%`;
-      if (floatingHud) {
-        floatingHud.classList.toggle('is-visible', scrolled > 140);
-      }
-    };
-    window.addEventListener('scroll', updateHud, { passive: true });
-    window.addEventListener('resize', updateHud, { passive: true });
-    updateHud();
-  }
-
-  // 17. Subtle 60fps 3D Pointer Tilt on .project-card & .folio-card (desktop fine-pointer only)
-  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (finePointer && !prefersReduced) {
-    const tiltTargets = document.querySelectorAll('.project-card, .folio-card');
-    tiltTargets.forEach((card) => {
-      let rafId = null;
-      let targetRx = 0;
-      let targetRy = 0;
-      let curRx = 0;
-      let curRy = 0;
-      let activeTilt = false;
-
-      const animateTilt = () => {
-        curRx += (targetRx - curRx) * 0.18;
-        curRy += (targetRy - curRy) * 0.18;
-        card.style.transform = `perspective(920px) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
-        if (activeTilt || Math.abs(targetRx - curRx) > 0.04 || Math.abs(targetRy - curRy) > 0.04) {
-          rafId = window.requestAnimationFrame(animateTilt);
-        } else {
-          rafId = null;
-          card.style.transform = '';
-          card.classList.remove('is-tilting');
-        }
-      };
-
-      card.addEventListener('pointerenter', () => {
-        activeTilt = true;
-        card.classList.add('is-tilting');
-      }, { passive: true });
-
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        targetRy = nx * 6.5;
-        targetRx = -ny * 6.5;
-        if (!rafId) rafId = window.requestAnimationFrame(animateTilt);
-      }, { passive: true });
-
-      card.addEventListener('pointerleave', () => {
-        activeTilt = false;
-        targetRx = 0;
-        targetRy = 0;
-        if (!rafId) rafId = window.requestAnimationFrame(animateTilt);
-      }, { passive: true });
-    });
   }
 })();
