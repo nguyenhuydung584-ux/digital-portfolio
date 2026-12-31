@@ -661,6 +661,15 @@
     });
   });
 
+  // 13b. Footer back-to-top (moves focus to brand link for keyboard users)
+  document.querySelectorAll('[data-back-to-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      const brand = document.querySelector('.brand');
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  });
+
   // 14. Fontshare-Inspired Interactive Colophon & Type Specimen Strip (reflection.html)
   const colophon = document.querySelector('[data-colophon]');
   if (colophon) {
